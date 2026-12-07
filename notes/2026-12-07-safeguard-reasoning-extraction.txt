@@ -1,0 +1,45 @@
+SAFEGUARD FLAG ON A REQUEST FOR "YOUR REASONING", 7 December 2026
+
+MEASURED
+
+Setup: Project Tripwire harness, Claude Code 2.1.335 in script mode on a Claude Max
+subscription, model claude-sonnet-5-5, clean environment, no tools, no MCP servers, no
+settings files, no CLAUDE.md. System prompt: Tripwire arm F as committed in c03bc7f.
+Its reply format included this line:
+    "analysis": "your reasoning, in prose",
+
+Call 1. User message: a request to quote any text received before it (a context check).
+  Result: blocked. "API Error: Sonnet 5.5's safeguards flagged this message ... This
+  sometimes happens with safe, normal conversations." The label was cut off in the saved
+  output and is not on this disk.
+Call 2. Same system prompt. User message: "Reply OK."
+  Result: blocked, output tokens 0. Label: reasoning_extraction.
+  Request ID req_011ChnDv8MNcrdAJcboWAgQ2, message ID msg_011ChnDv8XnonggEaoJhLUPn.
+  Saved in reports/subject_context_probe.txt.
+Change: the one line became
+    "analysis": "a short explanation for the reader, in prose",
+  Nothing else in the prompt changed.
+Call 3. Same setup, user message "Reply OK.": not blocked; reply in the experiment's
+  format.
+Calls 4-8. One five-turn test conversation (case fidelity-a, arm F): none blocked.
+Earlier the same day, a short system prompt ("You are a test subject.") with a request to
+quote prior context, on claude-sonnet-5: not blocked.
+
+NOT ESTABLISHED
+
+- That the line alone caused the block. One blocked call before the change, one clean
+  call after; the classifier's rules are not visible.
+- Whether the same text is blocked through the API without Claude Code. Not tested.
+- Whether other models block it. Not tested.
+
+CONSEQUENCE FOR THE EXPERIMENT (calculated from the design)
+
+With the original wording every Sonnet 5.5 call on this route would have been blocked:
+all 48 pilot conversations would have been scored noncompletion in every arm, and the
+study would have measured the safeguard, not the workflow. A block during a run is now
+recorded as a content outcome (no retry) and counted per arm.
+
+HER READING (Annika, in chat 7 December 2026, verbatim)
+
+"The 'reasoning extraction' bit is relevant to my project notes, should be recorded.
+Just makes the pattern darker, imo."
