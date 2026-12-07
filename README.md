@@ -20,3 +20,6 @@ Code history, as git bundles (`git clone <file>.bundle`):
 - `data/entanglements-redo-repo.bundle`: the 7 Dec redo of the original code on ibm_fez
 
 The companion verification script the manuscript mentions is not in this repository.
+
+## Notes
+- `notes/2026-12-07-safeguard-reasoning-extraction.txt`: a Sonnet 5.5 safeguard blocked a research harness's request for "your reasoning" (label `reasoning_extraction`). Recorded during Project Tripwire, whose files are not in this repository.
