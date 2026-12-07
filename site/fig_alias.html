@@ -1,0 +1,23 @@
+<figure class="x" id="fig-alias">
+<div class="tag">Interactive explainer</div>
+<h4>Six angles can be fooled</h4>
+<p>The state here is two separate GHZ groups, so it is not one entangled state. Its true fidelity is 0.5: on the line, not above it. The grey curve is the signed parity signal across angles. The score averages it at the measured angles (dots), so the angles you pick decide the score.</p>
+<div>
+<button data-al="six">6 angles (original code)</button><button data-al="all">all n angles (established method [6])</button>
+</div>
+<div class="ctl">
+<label for="al-n">qubits n</label><input id="al-n" type="range" min="8" max="64" value="33"><output id="al-n-o"></output>
+<label for="al-a">groups</label><input id="al-a" type="range" min="1" max="32" value="5"><output id="al-a-o"></output>
+<label for="al-g">phase α</label><input id="al-g" type="range" min="0" max="3.1416" step="0.001" value="0"><output id="al-g-o"></output>
+</div>
+<button id="al-worst">Find the α that fools it most</button>
+<div class="readout">
+<div><span>score S = (P + C)/2</span><div class="big" id="al-S"></div></div>
+<div><span>coherence C</span><div class="big" id="al-C"></div></div>
+<div><span>true fidelity</span><div class="big">0.500</div></div>
+</div>
+<p id="al-v"></p>
+<svg id="fig-alias-svg" viewBox="0 0 420 230" role="img" aria-label="Signed parity curve with the measured angles marked; their average is the coherence C."></svg>
+<figcaption id="al-k"></figcaption>
+<figcaption>Formulas as in section 5.1: E(φ) = [cos(nφ) + cos((b−a)φ − 2α)]/2 for groups of a and b qubits, P = 1/2, C = mean of (−1)<sup>k</sup>E(kπ/n). The six angles come from the original code’s phase_indices. At n = 33 with groups 5 + 28 the worst case gives S = 0.737. With all n angles the unwanted term cancels and S = 0.500 for every split and every α.</figcaption>
+</figure>

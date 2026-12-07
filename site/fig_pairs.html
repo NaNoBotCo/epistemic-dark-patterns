@@ -1,0 +1,20 @@
+<figure class="x" id="fig-pairs">
+<div class="tag">Interactive explainer</div>
+<h4>Errors that come in pairs</h4>
+<p>The state is GHZ<sub>32</sub> ⊗ |+⟩: 32 qubits entangled, one left out, true fidelity 0.5. Readout errors flip qubits two at a time. Each qubit, looked at alone, has the same error rate either way, so a calibration that treats qubits one at a time cannot tell the two cases apart. Its correction is right for one and wrong for the other.</p>
+<div>
+<button data-pp="pairs">errors in pairs</button><button data-pp="indep">errors one qubit at a time</button>
+</div>
+<div class="ctl">
+<label for="pp-p">error rate p</label><input id="pp-p" type="range" min="0" max="0.02" step="0.0005" value="0.005"><output id="pp-p-o"></output>
+<label for="pp-m">pairs</label><input id="pp-m" type="range" min="0" max="16" step="1" value="16"><output id="pp-m-o"></output>
+</div>
+<div class="readout">
+<div><span>corrected P</span><div class="big" id="pp-P"></div></div>
+<div><span>corrected C</span><div class="big" id="pp-C"></div></div>
+<div><span>score F</span><div class="big" id="pp-F"></div></div>
+</div>
+<p id="pp-v"></p>
+<svg id="fig-pairs-svg" viewBox="0 0 420 200" role="img" aria-label="Corrected population, coherence and score compared with the true value 0.5."></svg>
+<figcaption>Independent-qubit inversion with per-qubit rate p. A pair flip leaves the parity unchanged, but the correction still divides it by (1 − 2p) for each paired qubit: C = 0.5 / (1 − 2p)<sup>2m</sup>. Population: P = (a<sup>m</sup> + b<sup>m</sup>)/2 with a = ((1−p)³ + p³)/(1−2p)², b = p(1−p)/(1−2p)². At p = 0.005 and 16 pairs: P 0.542191, C 0.689674, F 0.615933, the review’s numbers. The 0.005 standard error is about what protocol 2 reported at 4,000 shots (0.0049).</figcaption>
+</figure>
