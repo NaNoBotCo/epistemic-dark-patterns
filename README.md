@@ -1,2 +1,22 @@
-# epistemic-dark-patterns
-Epistemic Dark Patterns in AI-Driven Scientific Research: manuscript v0.4 and its data (Entanglements, 6-7 Dec 2026)
+# Epistemic Dark Patterns in AI-Driven Scientific Research
+
+NaN Peacock · ORCID [0009-0005-2568-4431](https://orcid.org/0009-0005-2568-4431)
+Manuscript v0.4, 7 December 2026. Private working manuscript; not peer reviewed.
+
+## Manuscript
+- `manuscript/Epistemic_Dark_Patterns_v0.4.docx`
+- `manuscript/Epistemic_Dark_Patterns_v0.4.txt` (plain-text copy)
+
+## Data
+The two archives the manuscript cites, unchanged. Check with `shasum -a 256 -c data/SHA256SUMS`.
+
+| | File | Contents |
+|---|---|---|
+| D1 | `data/D1-entanglements-evaluation-handoff.zip` | Conversation 6–7 Dec, original code, exploratory runs, Fez redo, Claude's self-audit |
+| D2 | `data/D2-entanglements-handoff-4.zip` | Reviews 1–3, responses, protocols 2 and 3, stress tests, hardware records, code, page |
+
+Code history, as git bundles (`git clone <file>.bundle`):
+- `data/entanglements-repo.bundle`: the experiment repository to commit 3bd0072
+- `data/entanglements-redo-repo.bundle`: the 7 Dec redo of the original code on ibm_fez
+
+The companion verification script the manuscript mentions is not in this repository.
