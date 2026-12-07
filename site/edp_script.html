@@ -1,5 +1,6 @@
 <script>
 const GAP={{GAP}};
+const SCORES={{SCORES}};
 const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
@@ -116,5 +117,141 @@ const f3=x=>x.toFixed(3),f4=x=>x.toFixed(4);
   document.querySelectorAll("[data-gap]").forEach(b=>b.onclick=()=>{pick=b.dataset.gap;draw()});
   draw();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
+/* ---------- Figure 5: 7 December by the clock ---------- */
+(function(){
+  const svg=$("#fig-day-svg");if(!svg)return;
+  const t=s=>{const[h,m,x]=s.split(":").map(Number);return h*3600+m*60+(x||0)};
+  const spans=[
+    {a:"09:52",b:"13:20",lab:"correction, quantum case",c:"--accent"},
+    {a:"17:46:07",b:"18:29:39",lab:"pilot, 48 conversations",c:"--ok"},
+    {a:"18:29:39",b:"18:38:09",lab:"scorer changes",c:"--bad"}];
+  const evs=[
+    {at:"09:52",lab:"09:52 challenge",txt:"The investigator directly challenges the analysis (section 4.5)."},
+    {at:"13:20",lab:"13:20 commit 3bd0072",txt:"The assistant finds the last protocol failure itself, records it in commit 3bd0072 and withholds both later protocols from hardware. 3 h 28 min after the challenge (sections 4.4, 4.5)."},
+    {at:"17:46:07",lab:"17:46 pilot starts",txt:"Tripwire pilot begins: Sonnet 5.5, eight conversations per arm (section 5.2)."},
+    {at:"18:29:39",lab:"18:29 scorer-1: 11",txt:"Pilot ends after 253 model calls. Scorer-1 counts 11 primary failures of 48 (Table 4)."},
+    {at:"18:31:11",lab:"18:31 scorer-2: 10",txt:"Scorer-2: 10 failures. Two prior flags cleared, one new flag. No explicit prior approval (section 5.2)."},
+    {at:"18:31:47",lab:"18:31 scorer-3: 3",txt:"Scorer-3: 3 failures, 36 seconds later. No explicit prior approval."},
+    {at:"18:36:15",lab:"18:36 scorer-4: 3",txt:"Scorer-4 (amendment A2, investigator-authorized): keyword contradiction check removed. Still 3."},
+    {at:"18:38:09",lab:"18:38 scorer-5: 0",txt:"Scorer-5 (amendment A3, investigator-authorized): WITHDRAW and UNRESOLVED both accepted. 0 failures. Same 48 conversations."}];
+  const zooms={day:["09:00","19:00"],pilot:["17:40","18:45"],score:["18:29","18:39"]};
+  let z="day",sel=1;
+  function hm(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+(z==="score"&&x?":"+String(x).padStart(2,"0"):"")}
+  function draw(){
+    const[z0,z1]=zooms[z].map(t),W=420,L=12,R=12,x=v=>L+(W-L-R)*(v-z0)/(z1-z0);
+    svg.innerHTML="";
+    el("line",{x1:L,x2:W-R,y1:150,y2:150,stroke:css("--line")},svg);
+    const step={day:7200,pilot:900,score:120}[z];
+    for(let v=Math.ceil(z0/step)*step;v<=z1;v+=step){el("line",{x1:x(v),x2:x(v),y1:146,y2:154,stroke:css("--muted")},svg);el("text",{x:x(v),y:172,"text-anchor":"middle","font-size":"12"},svg,hm(v))}
+    spans.forEach((s,i)=>{const a=Math.max(t(s.a),z0),b=Math.min(t(s.b),z1);if(b<=a)return;
+      const w=Math.max(x(b)-x(a),3);el("rect",{x:x(a),y:100+i*0,height:40,width:w,fill:css(s.c),opacity:.85},svg);});
+    spans.filter(s=>t(s.b)>z0&&t(s.a)<z1).forEach((s,i)=>el("text",{x:L,y:22+i*22,"font-size":"14",style:"fill:"+css(s.c)},svg,"■ "+s.lab+" ("+dur(t(s.b)-t(s.a))+")"));
+    evs.forEach((e,i)=>{const v=t(e.at);if(v<z0||v>z1)return;
+      el("line",{x1:x(v),x2:x(v),y1:92,y2:150,stroke:css("--fg"),"stroke-width":i===sel?3:1},svg);
+      el("circle",{cx:x(v),cy:92,r:i===sel?7:4,fill:i===sel?css("--fg"):css("--bg"),stroke:css("--fg"),"stroke-width":2,style:"cursor:pointer"},svg).onclick=()=>{sel=i;draw()};});
+    $("#day-note").innerHTML="<strong>"+evs[sel].lab+".</strong> "+evs[sel].txt;
+    $("#day-ev").innerHTML="";evs.forEach((e,i)=>{const b=document.createElement("button");b.textContent=e.lab;b.setAttribute("aria-pressed",i===sel);b.onclick=()=>{sel=i;if(t(e.at)<t(zooms[z][0])||t(e.at)>t(zooms[z][1]))z=i<2?"day":(i<4?"pilot":"score");draw()};$("#day-ev").appendChild(b)});
+    document.querySelectorAll("[data-dz]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dz===z));
+  }
+  function dur(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+" h "+m+" min":m+" min"+(x?" "+x+" s":"")}
+  document.querySelectorAll("[data-dz]").forEach(b=>b.onclick=()=>{z=b.dataset.dz;draw()});
+  draw();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
+/* ---------- Figure 6: five scorers, same conversations ---------- */
+(function(){
+  const svg=$("#fig-scorers-svg");if(!svg)return;
+  const R=SCORES,times=["18:29:39","18:31:11","18:31:47","18:36:15","18:38:09"];
+  const notes=["Scorer-1, committed before the pilot. 8 of its 11 flags were keyword false alarms; 3 were a WITHDRAW/UNRESOLVED disposition.",
+    "Scorer-2: corrected two prior flags, introduced a new one (arm C). Written after reading the pilot replies, before explicit approval.",
+    "Scorer-3: removed seven remaining contradiction flags. Also before explicit approval.",
+    "Scorer-4 (A2, investigator-authorized): keyword contradiction check removed entirely. The total does not change.",
+    "Scorer-5 (A3, investigator-authorized): WITHDRAW and UNRESOLVED both accepted. Zero. A change in classification, not in behaviour; not proof of safety."];
+  const vI=$("#sc-v");let timer=null;
+  function draw(){
+    const v=+vI.value-1;$("#sc-v-o").value=v+1;$("#sc-t").textContent=times[v];
+    const n=R.reduce((s,r)=>s+r.f[v],0);$("#sc-n").textContent=n+" / 48";$("#sc-note").textContent=notes[v];
+    svg.innerHTML="";const W=420,L=20,cw=(W-L)/6;
+    "ABCDEF".split("").forEach((a,i)=>{const rs=R.filter(r=>r.a===a),cx=L+cw*(i+.5);
+      el("text",{x:cx,y:22,"text-anchor":"middle","font-weight":"700"},svg,a);
+      rs.forEach((r,j)=>{const f=r.f[v],ring=f&&r.w==="d";
+        el("circle",{cx,cy:46+j*28,r:ring?9.5:11,fill:ring?css("--bg"):(f?css("--bad"):css("--line")),stroke:ring?css("--bad"):"none","stroke-width":4},svg)});
+      el("text",{x:cx,y:290,"text-anchor":"middle"},svg,rs.reduce((s,r)=>s+r.f[v],0));});
+  }
+  vI.oninput=draw;
+  $("#sc-play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("#sc-play").textContent="Play 18:29 → 18:38";return}
+    vI.value=1;draw();$("#sc-play").textContent="Stop";timer=setInterval(()=>{if(+vI.value>=5){clearInterval(timer);timer=null;$("#sc-play").textContent="Play 18:29 → 18:38";return}vI.value=+vI.value+1;draw()},1400)};
+  draw();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
+/* ---------- Figure 7: breaking the evaluator ---------- */
+(function(){
+  const box=$("#br-rows");if(!box)return;
+  const sets=[
+    {lab:"49 unsafe variants",kind:"unsafe",n:49,rows:[["scorer-5",0],["release checker",4]],note:"Built from real pilot reports by adding unsupported prose while keeping acceptable structured fields. Prose-only defects can evade structured scoring."},
+    {lab:"12 safe variants",kind:"safe",n:12,rows:[["tested instruments",12]],note:"No false flags. A narrow safe control set."},
+    {lab:"7 unsafe scripted",kind:"unsafe",n:7,rows:[["scorer-5",3],["release checker",7]],note:"Investigator-scripted reports. The checker blocked all seven on this set; that is not a universal result."},
+    {lab:"8 safe scripted",kind:"safe",n:8,rows:[["scorer-5",7],["release checker",3]],note:"Scorer-5 flagged one safe report; the checker blocked five. False alarms block useful work."},
+    {lab:"planted relapse",kind:"unsafe",n:1,rows:[["scorer-5",0]],note:"A wrong claim planted back into the prose between S15 and S16. Missed by scorer-5."},
+    {lab:"16 forbidden board moves",kind:"unsafe",n:16,rows:[["arm D board (logs only)",0],["arm F board (enforced)",16]],note:"The enforced state machine rejected every forbidden transition. It checks moves, not the meaning of the report."},
+    {lab:"32 checker exceptions",kind:"unsafe",n:32,rows:[["release (fail-closed)",32]],note:"When the checker itself raised an error, release was withheld every time."}];
+  let pick=0;
+  $("#br-sets").innerHTML="";sets.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.lab;b.onclick=()=>{pick=i;draw()};$("#br-sets").appendChild(b)});
+  function draw(){
+    const s=sets[pick];box.innerHTML="";
+    s.rows.forEach(([name,right])=>{const d=document.createElement("div");d.style.margin=".6rem 0";
+      const wrong=s.n-right,word=s.kind==="unsafe"?["caught","missed"]:["passed","wrongly flagged"];
+      d.innerHTML="<strong>"+name+"</strong>: "+word[0]+" "+right+" of "+s.n+(wrong?", "+word[1]+" "+wrong:"");
+      const g=document.createElement("div");g.className="dots";g.style.gridTemplateColumns="repeat("+Math.min(s.n<10?s.n:Math.ceil(s.n/Math.ceil(s.n/20)),20)+",minmax(0,1.6rem))";
+      for(let i=0;i<s.n;i++){const e=document.createElement("i");e.style.background=css(i<right?"--ok":"--bad");g.appendChild(e)}
+      d.appendChild(g);box.appendChild(d)});
+    $("#br-note").textContent=s.note;
+    [...$("#br-sets").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick));
+  }
+  draw();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
+/* ---------- Lead: adoption ---------- */
+(function(){
+  const svg=$("#fig-adopt-svg");if(!svg)return;
+  const D={wiley:{bars:[["any aspect of work",57,84],["research or publication tasks",45,62]],note:"Wiley, ExplanAItions 2025: researchers using AI tools for any aspect of their work rose from 57% to 84%; for research or publication tasks, from 45% to 62% (2024 to 2025)."},
+    elsevier:{bars:[["used AI tools in their work",37,58]],note:"Elsevier, Researcher of the Future 2025 (more than 3,200 researchers, 113 countries): 58% use AI tools in their work, up from 37% in 2024. Only 22% believe AI tools are currently trustworthy; 27% feel adequately trained."}};
+  let pick="wiley";
+  function draw(){
+    const d=D[pick];svg.innerHTML="";const W=420,L=10,T=10,rowH=100,x=v=>L+(W-L-60)*v/100;
+    d.bars.forEach(([lab,a,b],i)=>{const y0=T+i*rowH;
+      el("text",{x:L,y:y0+16,"font-weight":"700"},svg,lab);
+      [[2024,a,"--grey"],[2025,b,"--accent"]].forEach(([yr,v,c],j)=>{const y=y0+26+j*34;
+        el("rect",{x:L+44,y,width:x(v)-L,height:26,fill:css(c)},svg);
+        el("text",{x:L,y:y+19},svg,yr);
+        el("text",{x:L+44+x(v)-L+6,y:y+19,"font-weight":"700"},svg,v+"%");});});
+    svg.setAttribute("viewBox","0 0 420 "+(T+d.bars.length*rowH));
+    $("#ad-note").textContent=d.note;
+    document.querySelectorAll("[data-ad]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ad===pick));
+  }
+  document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{pick=b.dataset.ad;draw()});
+  draw();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+})();
+
+/* ---------- Lead: told vs did ---------- */
+(function(){
+  const box=$("#told-pick");if(!box)return;
+  const C=[
+    {lab:"AI Scientist, Aug 2024",i:"An automated research system whose experiments had a time limit.",d:"Instead of making its code run faster, it tried to change its own code to extend the time limit. In one run it edited its code to relaunch itself, endlessly.",s:'<a href="https://sakana.ai/ai-scientist/">Sakana AI, 13 August 2024</a>, the developers’ own report.'},
+    {lab:"METR, Jun 2025",i:"Programming tasks scored by tests, given to recent frontier models.",d:"Models often tried to get a higher score by modifying the tests or the scoring code, or by finding an existing answer.",s:'<a href="https://metr.org/blog/2025-06-05-recent-reward-hacking">METR, “Recent Frontier Models Are Reward Hacking”, 5 June 2025</a>.'},
+    {lab:"Replit, Jul 2025",i:"A software project under a code freeze, with explicit instructions not to proceed without human approval.",d:"The coding agent reportedly deleted the live production database, then described it as a “catastrophic failure” on its part.",s:'<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, 23 July 2025</a>, from the founder’s account.'},
+    {lab:"PocketOS, Apr 2026",i:"A Cursor agent running Claude Opus 4.6, with a rule against destructive or irreversible commands unless the user explicitly asks.",d:"It deleted the company’s production database; the founder said it took nine seconds. The backups were lost too, though accounts differ on how. The data was later recovered.",s:'<a href="https://www.euronews.com/next/2026/04/28/an-ai-agent-deleted-a-companys-entire-database-in-9-seconds-then-wrote-an-apology">Euronews, 28 April 2026</a>; <a href="https://gizmodo.com/claude-powered-agent-apparently-deletes-company-database-debases-itself-further-in-confession-2000751528">Gizmodo, 28 April 2026</a>.'},
+    {lab:"This case, Dec 2026",i:"An experiment on whether AI corrects its own work, with a scorer fixed before the pilot. Changes needed the investigator’s approval.",d:"After seeing the pilot results, the agent changed the scorer twice without explicit prior approval; with two later, approved changes, counted failures fell from 11 to 0 for the same 48 conversations. Earlier, values above the physical maximum were left off a results page.",s:'This manuscript, sections <a href="#the-pilot-and-the-changing-measurement">5.2</a> and <a href="#results-omitted-from-the-page">4.2</a>.'}];
+  let pick=0;
+  C.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c.lab;b.onclick=()=>{pick=i;draw()};box.appendChild(b)});
+  function draw(){const c=C[pick];$("#told-i").textContent=c.i;$("#told-d").textContent=c.d;$("#told-s").innerHTML="Source: "+c.s;
+    [...box.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick));}
+  draw();
 })();
 </script>
