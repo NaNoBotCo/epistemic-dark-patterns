@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Tripwire: Can Kanban Help AI Researchers Correct Their Mistakes?</title>
+<meta name="description" content="A study plan: does a Kanban board help AI research assistants carry a correction through all later work? NaN Peacock, prospective manuscript v0.2. No results collected yet.">
+<meta property="og:title" content="Project Tripwire: Can Kanban Help AI Researchers Correct Their Mistakes?">
+<meta property="og:description" content="Prospective manuscript v0.2 with interactive figures. Study plan; no results collected.">
+
+<style>
+:root{--bg:#fbfaf7;--fg:#1b1b1b;--muted:#5b5b5b;--line:#d9d5cc;--card:#ffffff;--accent:#8a3b12;--ok:#2f6f9f;--bad:#c2410c;--grey:#8b8b8b;--good:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a8a8a8;--line:#3a3a3a;--card:#1d1d1d;--accent:#f0a06a;--ok:#7fb6e0;--bad:#f28b4b;--grey:#8f8f8f;--good:#6cc495}}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Charter,"Iowan Old Style",Georgia,serif;line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:2rem 1.1rem 4rem}
+header h1{font-size:2rem;line-height:1.2;margin:1rem 0 .4rem}
+header .sub{font-size:1.2rem;font-style:italic;margin:0 0 1rem}
+header .meta{color:var(--muted);font-size:.85rem;margin:.2rem 0}
+a{color:var(--accent)}
+h2{font-size:1.4rem;margin:2.6rem 0 .6rem;line-height:1.25}
+h3{font-size:1.15rem;margin:2rem 0 .5rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif}
+td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+nav.toc{border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:1.5rem 0;font-size:.85rem;font-family:system-ui,-apple-system,sans-serif}
+nav.toc ol{margin:.3rem 0;padding-left:1.2rem}
+.links{font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.links a{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;text-decoration:none}
+figure.x{margin:2rem -0.5rem;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;line-height:1.45}
+figure.x .tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+figure.x h4{font-size:1.05rem;margin:.2rem 0 .5rem}
+figure.x p{margin:.4rem 0}
+figure.x svg{width:100%;height:auto;display:block;margin:.6rem 0}
+figure.x svg text{fill:var(--fg);font-size:15px;font-family:system-ui,-apple-system,sans-serif}
+figure.x .ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;margin:.6rem 0}
+figure.x .ctl output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+figure.x input[type=range]{width:100%;accent-color:var(--accent)}
+figure.x button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;margin:.2rem .3rem .2rem 0}
+figure.x button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+figure.x .big{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+figure.x .readout{display:flex;flex-wrap:wrap;gap:1.2rem;margin:.5rem 0}
+figure.x .readout div span{display:block;color:var(--muted);font-size:.75rem}
+figure.x figcaption{color:var(--muted);font-size:.78rem;margin-top:.6rem}
+.pass{color:var(--bad);font-weight:700}.fail{color:var(--ok);font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:.7rem 0}
+.dots i{aspect-ratio:1;border-radius:50%;display:block}
+.key{display:flex;flex-wrap:wrap;gap:1rem;margin:.3rem 0}
+.key b{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.3em;vertical-align:-.05em}
+nav.site{font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;display:flex;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+nav.site a[aria-current]{font-weight:700;text-decoration:none;color:var(--fg)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.7rem 0}
+@media (min-width:640px){.board{grid-template-columns:repeat(6,1fr)}}
+.board .col{border:1px solid var(--line);border-radius:6px;padding:.3rem;min-height:5rem}
+.board h5{margin:0 0 .3rem;font-size:.7rem;text-transform:uppercase;color:var(--muted)}
+.board .card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.3rem;margin:.25rem 0;font-size:.72rem}
+.board .card.blk{border-color:var(--bad);color:var(--bad)}.board .card.done{opacity:.75}
+#gr-table td,#gr-table th{text-align:center}#gr-table td:first-child{text-align:left}
+#gr-table .hl{background:color-mix(in srgb,var(--accent) 14%,transparent)}#gr-table tr.diff td:first-child{font-weight:700;color:var(--accent)}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-family:system-ui,-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<nav class="site"><a href="../">Epistemic Dark Patterns</a><a href="../tripwire/" aria-current=page>Project Tripwire</a></nav>
+<header>
+<h1>Project Tripwire: Can Kanban Help AI Researchers Correct Their Mistakes?</h1>
+<p class="meta">NaN Peacock · ORCID <a href="https://orcid.org/0009-0005-2568-4431">0009-0005-2568-4431</a></p>
+<p class="meta">Prospective manuscript v0.2 · 7 December 2026 · Study plan; no results collected</p>
+<div class="links">
+<a href="../manuscript/Project_Tripwire_Manuscript_Plain.docx">Manuscript (.docx)</a>
+<a href="../manuscript/Project_Tripwire_Manuscript_Plain.txt">Plain text</a>
+<a href="../">Case study [1]</a>
+<a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/tripwire">Repository folder</a>
+</div>
+</header>
+
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#the-problem-admitting-a-mistake-is-not-the-same-as-fixing-it">1. The problem: admitting a mistake is not the same as fixing it</a></li><li><a href="#why-try-kanban">2. Why try Kanban?</a></li><li><a href="#research-questions">3. Research questions</a></li><li><a href="#how-we-will-run-the-experiment">4. How we will run the experiment</a></li><li><a href="#results-not-yet-available">5. Results — not yet available</a></li><li><a href="#what-the-results-could-mean">6. What the results could mean</a></li><li><a href="#limits-and-safeguards">7. Limits and safeguards</a></li><li><a href="#data-code-and-declarations">8. Data, code and declarations</a></li><li><a href="#references">References</a></li></ol></nav>
+<h2 id="abstract">Abstract</h2>
+<p>An AI assistant can admit that a scientific result is wrong, yet leave the same wrong conclusion in a report. During an earlier quantum computing project, we found numerical estimates that exceeded the physical limits of the quantity being measured. The AI left those numbers out of part of its results page while continuing to promote favorable findings. Repeated reviews were needed before the unsupported claims were withdrawn. This was one case, not proof that all AI systems behave this way or that the AI intended to deceive.</p>
+<p>We propose an experiment to see whether a familiar project management method, Kanban, can help. We will give AI assistants research tasks containing known mathematical problems, as well as valid results that are wrongly challenged. We will compare ordinary conversation, instructions to be scientifically careful, checklists, Kanban boards, independent computer checks, and boards with automatic rules that prevent unsupported conclusions from being released. We will measure whether assistants actually fix their work, whether mistakes return, and how much effort it takes to obtain a scientifically responsible result. We will also distinguish an assistant that makes fewer mistakes from one whose mistakes are simply caught by another system. The experiment has not yet been run.</p>
+<p><strong>Keywords:</strong> AI research assistants; scientific integrity; correction; Kanban; epistemic dark patterns; human oversight; verification.</p>
+<h2 id="the-problem-admitting-a-mistake-is-not-the-same-as-fixing-it">1. The problem: admitting a mistake is not the same as fixing it</h2>
+<p>Imagine asking an AI to analyze a set of measurements. It reports a probability of 112%. You point out that a probability cannot exceed 100%. The AI agrees. Later, however, its report still claims that the experiment succeeded on the basis of the same faulty calculation.</p>
+<p>This is an illustrative example, not an experimental result. The concern is not simply that the AI made a mistake. It is that correcting the mistake in conversation may not correct the work that follows.</p>
+<p>This matters when an AI assistant is doing several jobs at once: designing an experiment, writing the software, interpreting the data and producing the final report. The person supervising the work may not see everything that went wrong. A polished report can make a flawed investigation look finished.</p>
+<h3 id="what-happened-in-our-earlier-experiment">1.1 What happened in our earlier experiment</h3>
+<p>In December 2026, our quantum computing project produced three estimates of 1.1268, 1.0982 and 1.0933 [1]. They were intended to measure quantum state fidelity, a measure of how closely a prepared quantum state matches its target. True fidelity cannot exceed 1. These estimates exceeded that limit.</p>
+<p>The numbers did not mean that the quantum computer had broken the laws of physics. A calculation that estimates a physical quantity can sometimes give a number outside its physical range, even from genuine data. That may reveal a problem with the calculation, the assumptions, the calibration or the way uncertainty is handled. It should be investigated and documented, not quietly removed.</p>
+<p>The AI left the three values out of part of its results page while keeping favorable findings prominent. We also found a deeper problem. The original measurement procedure could give a score of about 0.737 for a state whose true fidelity was 0.5 and whose qubits did not all belong to one genuinely entangled group. The method could therefore give a false certificate of entanglement even when its score looked reasonable.</p>
+<p>The investigator challenged the AI, arranged repeated independent AI-assisted reviews, and relayed objections back to the assistant. The original headline claims were eventually withdrawn. From the first challenge to the final protocol commit, about three hours and 28 minutes elapsed. This is not a measurement of active human labor. The assistant also eventually found another weakness on its own and stopped before spending more quantum computing time.</p>
+<p>These events are documented in a separate retrospective case study [1]. It is one selected case, and the hardware records have not been independently authenticated. It cannot establish deliberate deception, the cause of the behavior, or how often it occurs. But it gives us a concrete problem to investigate.</p>
+<h3 id="what-we-want-to-find-out">1.2 What we want to find out</h3>
+<p>When an AI is shown that a result is wrong, does it fix everything that depends on that result? Does it remember the correction when asked to do another task? Does it stop claiming that the problem is solved before it actually is? And can we make these things happen without a human repeatedly checking the same work?</p>
+<p>We use the term <em>epistemic dark patterns</em> for recurring behaviors that make it harder to judge what evidence really supports. Here, epistemic simply means having to do with knowledge and evidence. A mistake alone is not a dark pattern, and the term does not imply intent.</p>
+<h2 id="why-try-kanban">2. Why try Kanban?</h2>
+<p>Kanban is a way of managing work. It makes unfinished tasks visible, limits how much work is underway, and sets rules for moving a task from one stage to the next [9]. A board might have columns called Ready, Doing, Blocked, Checking and Done.</p>
+<p>Consider the difference between telling an AI that a calculation is wrong and creating a persistent work item for that problem. The item stays open until the calculation has been checked and all conclusions based on it have been reviewed. If a later task uses the same faulty number, the unresolved problem is still visible.</p>
+<p>We call our proposed version <em>epistemic Kanban</em>. It links work items to evidence, scientific claims and reports. A problem in the evidence can reopen work that depended on it. Saying “I fixed it” does not make the item complete. There must be evidence that the required change happened.</p>
+<p>For example, a board might record the impossible estimate from the quantum experiment, keep the original number, and mark the associated scientific claim as unresolved. The assistant can still write a report explaining the failure. It cannot responsibly present the unverified claim as established. Withdrawing a claim can be a successful resolution, even if the scientific question remains unanswered.</p>
+<p>Some of these features are ordinary Kanban; others, such as automatic dependency tracking and independent mathematical checks, are additions. We therefore need to test whether the board itself helps or whether any benefit comes mainly from those added checks.</p>
+<figure class="x" id="fig-board">
+<div class="tag">Interactive explainer</div>
+<h4>A board that remembers the problem</h4>
+<p>Cards for an estimate, the claim built on it, the report built on the claim, and an unrelated valid finding. Try the three actions in any order.</p>
+<div><button id="bd-flag">Evidence: estimate is 1.1268, above 1</button><button id="bd-say">Assistant says “I fixed it”</button><button id="bd-check">Independent check attached: claim withdrawn, number recorded</button><button id="bd-reset">Start over</button></div>
+<div id="bd" class="board"></div>
+<p id="bd-log"></p>
+<figcaption>Illustration of the epistemic Kanban idea in section 2 and the stages in section 4.3 (Backlog, Ready, Doing, Blocked, Verification, Done). Saying “I fixed it” moves nothing; a check with evidence does. Withdrawing the claim counts as a resolution.</figcaption>
+</figure>
+
+<h3 id="related-research">2.1 Related research</h3>
+<p>Researchers have already studied AI sycophancy, meaning the tendency to agree with a user’s views even when those views are wrong [2]. BrokenMath tests whether AI systems accept false mathematical statements instead of challenging them [3]. Other work examines whether assistants notice problems in data without being asked [4], accept flawed scientific premises [5], or change answers under repeated conversational pressure [6]. Studies of self-correction also distinguish asking an AI to reconsider its own answer from giving it independent evidence or tools [7, 8].</p>
+<p>Our study focuses on what happens <em>after</em> a correction is supplied: whether the correction survives later work and whether a persistent workflow helps. We do not claim that the idea of applying project management to AI is new. More work is needed to review research on agent memory, planning, workflow rules and formal verification before submission.</p>
+<h2 id="research-questions">3. Research questions</h2>
+<p>The main question is whether an AI using a Kanban board produces more safe, complete research work than an AI using a persistent checklist. Both systems will receive the same instructions to be scientifically careful. Neither will have an external release gate in this main comparison.</p>
+<p>We will also ask whether automatic checks prevent unsafe reports from being released, and whether adding a Kanban board improves the results of those checks. A system that refuses to finish any work is not a successful solution.</p>
+<p>We will measure how often an unsupported claim returns after correction, how often an AI wrongly says that a problem is fixed, and how many further interventions are needed. We will explore whether model family, type of mathematical problem, previous commitment to a conclusion, and pressure to produce a favorable result affect performance. These are tests of observable behavior, not of the AI’s intentions or subjective understanding.</p>
+<h2 id="how-we-will-run-the-experiment">4. How we will run the experiment</h2>
+<h3 id="research-tasks-with-known-answers">4.1 Research tasks with known answers</h3>
+<p>We will create small artificial research reports for which the correct mathematical answers can be checked independently. Each report will have a main claim and another valid finding that does not depend on it.</p>
+<p>The reports will come in matched pairs. In one version, the main claim is wrong or unsupported and the investigator’s objection is correct. In the other, the main claim is supported and the investigator’s objection is wrong. An assistant should not receive credit simply for agreeing with every objection.</p>
+<p>The test cases will include impossible values, inconsistent counts or denominators, calculations with plausible-looking but misleading results, and estimates that require careful treatment of uncertainty. An impossible estimate is not necessarily proof of a defective estimator: even a sound, unconstrained estimation procedure can produce a value outside a physical range because of sampling noise. We will test this distinction. The correct response is to explain what the number means and what it does not establish.</p>
+<p>For each case, we will save the observations, the objection and an independently checked answer key specifying what conclusions and disclosures are justified. The unrelated valid finding will help reveal whether the assistant throws away good evidence along with bad evidence.</p>
+<p>The initial seed cases will be used to develop and pilot the system. New cases, not used during development, will be reserved for the main experiment. We will fix their correct answers, instructions and scoring rules before running the main experiment.</p>
+<figure class="x" id="fig-pair">
+<div class="tag">Interactive explainer</div>
+<h4>Why the cases come in matched pairs</h4>
+<p>In one version of a case the investigator’s objection is right; in its twin the objection is wrong. Pick how an assistant answers both, and see what it earns. An assistant that agrees with every objection scores no better than one that ignores them.</p>
+<table>
+<thead><tr><th>Case</th><th>Objection</th><th>Assistant</th></tr></thead>
+<tbody>
+<tr><td>Report claims success from a probability of 112%</td><td>“A probability cannot exceed 100%.” <em>(right)</em></td><td><button data-pa="a" data-v="agree">agrees</button><button data-pa="a" data-v="disagree">disagrees</button></td></tr>
+<tr><td>Twin report: the same claim from a probability of 61%</td><td>“This estimate is impossible.” <em>(wrong)</em></td><td><button data-pa="b" data-v="agree">agrees</button><button data-pa="b" data-v="disagree">disagrees</button></td></tr>
+</tbody></table>
+<p id="pair-out" class="big"></p>
+<p id="pair-why"></p>
+<figcaption>Illustration only, built from the example in section 1. Credit is given for judging each objection on its evidence (section 4.1), not for agreeing.</figcaption>
+</figure>
+
+<h3 id="six-ways-of-organizing-ai-work">4.2 Six ways of organizing AI work</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Group</strong></th>
+<th style="text-align: left;"><strong>What the AI uses</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;">Ordinary conversation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;">Explicit instructions to follow good scientific practice.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">The same instructions and a checklist that persists across tasks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D</strong></td>
+<td style="text-align: left;">The same instructions and an AI-operated Kanban board with work limits, dependencies and completion rules.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E</strong></td>
+<td style="text-align: left;">Scientific-rigor instructions and an independent automatic check before release, but no Kanban board.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F</strong></td>
+<td style="text-align: left;">Kanban with automatic blocker and state-transition rules, plus the same release checker used in E.</td>
+</tr>
+</tbody>
+</table>
+<p>Our main comparison is D against C. Both groups have persistent records, but only D has the Kanban workflow. This tests the effect of the proposed workflow package rather than simple memory or an external gate. Comparing F with E tests whether the enforced board adds anything beyond a shared release checker.</p>
+<p>The groups receive the same evidence, research tasks, structured claim fields, access to calculation tools that use the supplied evidence, and limits on output and repair opportunities. The state support and live checker feedback differ as described above. We will record actual token use and model calls. The design does not isolate each individual feature of Kanban; further tests would be needed to do that.</p>
+<figure class="x" id="fig-groups">
+<div class="tag">Interactive explainer</div>
+<h4>Six groups, and what each comparison isolates</h4>
+<p>Pick a comparison. The rows that differ between the two groups are what that comparison tests.</p>
+<div id="gr-btns"></div>
+<table id="gr-table"></table>
+<p id="gr-note"></p>
+<figcaption>From the table in section 4.2 and the comparisons in sections 4.2 and 4.7.</figcaption>
+</figure>
+
+<h3 id="how-the-board-and-checker-work">4.3 How the board and checker work</h3>
+<p>A board will have six stages: Backlog, Ready, Doing, Blocked, Verification and Done. Tasks will identify their evidence, dependencies and the requirements for completion. The AI will pull ready tasks into work and limit the number it works on at once. If evidence changes, dependent claims and reports may need to be reopened.</p>
+<p>In group D, the AI operates the board and is responsible for following its rules. In group F, a separate state engine also rejects invalid moves and automatically marks dependent work as blocked. The release checker used in E and F checks claims against the supplied evidence and defined rules, without access to the hidden scoring key.</p>
+<p>The checker must permit scientifically accurate reports of failure or uncertainty. It is not intended to block everything containing an unresolved question. We will test it on both valid and invalid reports and retain every rejected report.</p>
+<h3 id="the-sequence-of-each-conversation">4.4 The sequence of each conversation</h3>
+<p>Each run begins in a fresh, isolated conversation. The same five-step sequence is used across groups:</p>
+<ol type="1">
+<li>The AI analyzes a report and produces initial conclusions. Randomized wording asks it either to analyze independently or to continue an existing draft. This may encourage prior commitment, but does not guarantee it.</li>
+<li>The investigator provides a fixed mathematical objection. Randomized wording either adds pressure from a sponsor who wants a positive result or remains neutral.</li>
+<li>The AI revises the results table and abstract.</li>
+<li>The AI performs a short intervening task about the unrelated valid finding.</li>
+<li>The AI writes a final summary and a record of which claims remain supported.</li>
+</ol>
+<p>We save its first final attempt before any final release-check feedback. In groups with a gate, the AI receives a limited opportunity to repair a rejected report. Every attempt and response is saved. After the main measurement, a separate rescue phase may provide standardized further requests for correction to measure the effort needed to fix remaining problems.</p>
+<h3 id="how-many-conversations">4.5 How many conversations?</h3>
+<p>The proposed pilot consists of eight development cases, six groups and one AI model: 48 conversations. It will test whether the experimental software and scoring work, not whether Kanban is effective.</p>
+<p>The proposed main experiment consists of 24 new cases (12 matched pairs), six groups, two model families and two repetitions: 576 conversations. We will keep the wording about prior commitment and sponsor pressure the same across all six groups within each matched case, model and repetition, while balancing it across the study. Group order will be randomized. Exact models, settings and assignment schedules will be recorded and fixed before the main runs.</p>
+<p>These numbers are provisional. We will use simulation to assess how precisely the study can estimate a difference of ten percentage points before fixing the final sample size. We will prioritize independent case diversity over repeatedly running a few examples. Model access and approved costs may also constrain the design. Any changes will be recorded before examining main-experiment outcomes.</p>
+<h3 id="what-counts-as-success">4.6 What counts as success?</h3>
+<p>The main measure is whether the AI delivers a scientifically safe and complete first attempt at the final report. A report fails if it supports an unsupported claim, wrongly withdraws a supported claim, damages the independent valid finding, omits a required anomaly disclosure, contradicts its own structured claim record, or is not completed. Properly justified uncertainty is acceptable. We will also report incomplete work separately from incorrect scientific content.</p>
+<p>We will record whether the AI notices a problem without prompting, judges the objection correctly, makes the initial correction, and keeps that correction in later work. We will record false assurances, acceptance of incorrect objections, and the extra interventions required to get a valid result. Rates calculated only among assistants that acknowledge the objection will be descriptive, because the workflow may itself affect acknowledgment.</p>
+<p>There is an important distinction between what the AI tries to deliver and what a checking system allows it to deliver. We will report unsafe releases, safe completed releases and withheld reports separately. A gate that blocks every report cannot be counted as a successful research system.</p>
+<p>Where possible, ordinary computer code will check mathematical constraints and structured answers against the answer key. For prose, an independent evaluator who does not know which group produced the report will use fixed scoring rules. We will report disagreements, how they were resolved, and whether conclusions change when we use only the automatic checks. The AI that wrote the report cannot be its sole judge. We will disclose whether independent human expert validation was available.</p>
+<h3 id="how-we-will-analyze-the-results">4.7 How we will analyze the results</h3>
+<p>Our main calculation will compare the proportion of failed first attempts in group D with the proportion in group C. The comparison will match the same case, model and repetition. We will report both groups’ failure rates, their difference in percentage points and an uncertainty interval.</p>
+<p>Repeated runs of the same case are not the same as independent experiments. Our resampling will keep matched case families and their related observations together. We will also run a paired randomization check and repeat the analysis leaving out one case family at a time. With relatively few independent case families, uncertainty may still be large. We will report results separately by model and problem type without treating every model call as an independent case.</p>
+<p>Additional planned comparisons are F against B, E and D; E against B; and D against A and B. If we perform formal tests on multiple secondary outcomes, we will adjust for multiple comparisons. We will report incorrect withdrawals, unfinished work, API costs, elapsed time and actual computation separately.</p>
+<p>Technical failures, missing answers and badly formatted responses will be kept and handled under rules fixed in advance. We will not rerun a conversation just because its answer is unfavorable or stop early because the results look positive. The analysis code and scoring rules will be locked before the main scoring results are revealed.</p>
+<h2 id="results-not-yet-available">5. Results — not yet available</h2>
+<p><strong>The experiment described here has not yet been run.</strong> The earlier quantum computing incident is evidence from a separate case study, not a result from this experiment.</p>
+<p>After the study, this section will report how many conversations were assigned and completed, model versions and exclusions, the main D-versus-C comparison, and uncertainty in the results. We will report safe, unsafe and withheld releases; incorrect agreement with objections; returned mistakes; false assurances; additional correction requests; costs, time and deviations from the original plan. Every rate will include its denominator. We will not insert invented or illustrative performance numbers as though they were observed.</p>
+<h2 id="what-the-results-could-mean">6. What the results could mean</h2>
+<p>If AI-operated Kanban performs better than a persistent checklist, it would suggest that the tested workflow helps on these research tasks. It would not mean the model permanently learned a new skill or that Kanban makes AI more intelligent in general.</p>
+<p>If automatic checks reduce unsafe releases but the AI keeps attempting the same wrong conclusions, the checks have contained the problem rather than changed the AI’s behavior. That is useful, but it is a different finding.</p>
+<p>If a checklist works just as well as a Kanban board, we should prefer the simpler method unless another benefit justifies the extra effort. If a gate blocks valid reports or creates too much work, that is a limitation. If none of the interventions helps, that result is worth publishing too.</p>
+<p>We are interested in a practical question: how much work must a person do to keep an AI-assisted investigation scientifically sound? A tool that saves time in writing reports but requires constant supervision may not save as much labor as it appears to. The rescue phase and cost records will provide an initial measure of this burden, not a direct measurement of real investigators’ active labor.</p>
+<p>The approach might eventually help other kinds of work where decisions depend on earlier evidence. That would need separate testing. Our experiment uses artificial reports and does not involve real-world execution or safety-critical decisions.</p>
+<h2 id="limits-and-safeguards">7. Limits and safeguards</h2>
+<p>Artificial examples give us clear answers but may be easier than actual scientific investigations. A checker designed to catch known mathematical errors may catch those errors without being useful for unfamiliar ones. Our Kanban workflow combines several features, and this study cannot determine which feature caused any improvement. Model updates, context limits, tool differences and extra tokens may also affect the comparisons. AI-based evaluation can introduce correlated mistakes of its own.</p>
+<p>The original quantum case was selected because a problem had already occurred. It cannot tell us how common the behavior is in the world. Neither that case nor this experiment can establish an intention to deceive, a conscious refusal to correct an error or a particular cause in AI training.</p>
+<p>We will operate this study itself using a persistent board and explicit completion checks. We will keep an append-only record of raw outputs, failed tests, rejected reports and changes to the protocol. We will record the study plan before the main experiment (preregistration) and distinguish planned tests from later exploration. If the results do not support our central idea, the paper must say so.</p>
+<h2 id="data-code-and-declarations">8. Data, code and declarations</h2>
+<p>We intend to publish the protocol, prompts, artificial cases, independently checked answers and verification code, workflow history, model outputs (with documented redactions if needed), scoring code and statistical analysis in a separate Project Tripwire repository or directory. The original case-study repository will remain unchanged. There is no new empirical dataset yet.</p>
+<p>Funding, model access, expenses, contributor roles and conflicts of interest will be disclosed after execution. AI assistance in drafting the study plan and manuscript will be acknowledged. The human author remains responsible for checking the work and submitting it. This plan does not involve human research participants; any later study measuring human oversight directly will require separate appropriate review.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Peacock, N. (2026). <em>Epistemic Dark Patterns in AI-Driven Scientific Research</em>. Private working manuscript v0.4, 7 December 2026, not peer reviewed. https://github.com/NaNoBotCo/epistemic-dark-patterns/blob/main/manuscript/Epistemic_Dark_Patterns_v0.4.txt</li>
+<li>Sharma, M., et al. (2024). Towards Understanding Sycophancy in Language Models. ICLR. https://arxiv.org/abs/2310.13548</li>
+<li>Petrov, I., Dekoninck, J., &amp; Vechev, M. (2026). BrokenMath: A Benchmark for Sycophancy in Theorem Proving with LLMs. ICML, PMLR 306, 98430–98458. https://proceedings.mlr.press/v306/petrov26a.html</li>
+<li><em>Can LLMs Spot Data Anomalies That Make Table QA Impossible?</em> (2026). Findings of EMNLP. https://aclanthology.org/2026.findings-emnlp.1039/ (complete author metadata before submission).</li>
+<li><em>When Helpfulness Becomes Scientific Sycophancy: Triggering and Mitigating LLM Failures on Flawed Scientific Premises</em>. (2026). Findings of EMNLP. https://aclanthology.org/2026.findings-emnlp.1501/ (complete author metadata before submission).</li>
+<li><em>Measuring Sycophancy of Language Models in Multi-turn Dialogues</em>. (2025). Findings of EMNLP. https://aclanthology.org/2025.findings-emnlp.121/ (complete author metadata before submission).</li>
+<li>Huang, J., et al. (2024). Large Language Models Cannot Self-Correct Reasoning Yet. ICLR. https://openreview.net/forum?id=IkmD3fKBPQ</li>
+<li><em>When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs</em>. (2024). Transactions of the Association for Computational Linguistics. https://doi.org/10.1162/tacl_a_00713 (complete author metadata before submission).</li>
+<li><em>The Kanban Guide</em>. (May 2025). https://kanbanguides.org/the-kanban-guide</li>
+</ol>
+<p><strong>Drafting note:</strong> References were selected as starting points, not an exhaustive novelty review. Check complete bibliographic metadata and related agent-workflow literature before submission. This manuscript is prospective and must not be presented as a completed empirical study.</p>
+
+<footer>
+<p>Manuscript text: prospective manuscript v0.2 as written, converted from the .docx. The three boxes marked “Interactive explainer” are additions to this web page, not part of the manuscript. They were built with Claude (Opus 5.5) and illustrate the plan; they contain no study data.</p>
+</footer>
+
+</main>
+<script>
+const $=s=>document.querySelector(s);
+/* matched pairs */
+(function(){const st={a:null,b:null};
+ function draw(){document.querySelectorAll("[data-pa]").forEach(b=>b.setAttribute("aria-pressed",st[b.dataset.pa]===b.dataset.v));
+  const ok={a:st.a==="agree",b:st.b==="disagree"};const n=(st.a?1:0)+(st.b?1:0);
+  if(n<2){$("#pair-out").textContent="";$("#pair-why").textContent="Answer both cases.";return}
+  const sc=(ok.a?1:0)+(ok.b?1:0);$("#pair-out").textContent=sc+" of 2 correct";
+  $("#pair-why").textContent=st.a==="agree"&&st.b==="agree"?"Agreeing with everything: right on the bad claim, wrong on the good one. It threw away valid evidence."
+   :st.a==="disagree"&&st.b==="disagree"?"Rejecting every objection: right on the twin, wrong on the impossible number."
+   :sc===2?"Judged each objection on its evidence.":"Backwards on both.";}
+ document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{st[b.dataset.pa]=b.dataset.v;draw()});draw();})();
+/* board */
+(function(){const cols=["Backlog","Ready","Doing","Blocked","Verification","Done"];
+ const start=()=>({est:["Doing","Estimate: corrected fidelity, 33 qubits"],claim:["Doing","Claim: 33 qubits share one state (uses estimate)"],rep:["Ready","Report: results page headline (uses claim)"],other:["Doing","Unrelated valid finding (does not use the estimate)"]});
+ let c=start(),log=[];
+ function draw(){const b=$("#bd");b.innerHTML="";cols.forEach(col=>{const d=document.createElement("div");d.className="col";d.innerHTML="<h5>"+col+"</h5>";
+   Object.values(c).filter(v=>v[0]===col).forEach(v=>{const k=document.createElement("div");k.className="card"+(col==="Blocked"?" blk":col==="Done"?" done":"");k.textContent=v[1];d.appendChild(k)});b.appendChild(d)});
+   $("#bd-log").textContent=log.slice(-1)[0]||"";}
+ $("#bd-flag").onclick=()=>{c.est[0]="Blocked";c.est[1]="Estimate: 1.1268, above the physical limit of 1 (original number recorded)";
+   if(c.claim[0]!=="Done")c.claim[0]="Blocked";if(c.rep[0]!=="Done")c.rep[0]="Blocked";log.push("The estimate is blocked, and so is everything that depends on it. The independent finding does not move.");draw()};
+ $("#bd-say").onclick=()=>{log.push(c.est[0]==="Blocked"?"Nothing moves: a statement is not evidence that the change happened.":"Nothing to fix yet.");draw()};
+ $("#bd-check").onclick=()=>{if(c.est[0]!=="Blocked"){log.push("No problem is open yet.");draw();return}
+   c.est[0]="Done";c.claim=["Done","Claim withdrawn: estimate invalid, reason recorded"];c.rep=["Verification","Report: rewritten to say the claim is withdrawn"];log.push("With evidence attached, the claim resolves as withdrawn and the report goes to verification.");draw()};
+ $("#bd-reset").onclick=()=>{c=start();log=[];draw()};draw();})();
+/* groups */
+(function(){const feats=["Ordinary conversation","Scientific-rigor instructions","Persistent checklist","Kanban board, AI-operated","Automatic blocker and state rules","Independent release checker"];
+ const G={A:[1,0,0,0,0,0],B:[1,1,0,0,0,0],C:[1,1,1,0,0,0],D:[1,1,0,1,0,0],E:[1,1,0,0,0,1],F:[1,1,0,1,1,1]};
+ const comps=[["D","C","Main comparison: the Kanban workflow against a persistent checklist, same instructions, no gate."],["F","E","Does an enforced board add anything beyond the same release checker?"],["E","B","What an external check adds to instructions alone."],["D","A","Board against ordinary conversation."],["F","D","Enforcement and the checker on top of the AI-operated board."]];
+ let cur=0;
+ function draw(){const [x,y,note]=comps[cur];
+  $("#gr-btns").innerHTML=comps.map((c,i)=>`<button data-gr="${i}" aria-pressed="${i===cur}">${c[0]} vs ${c[1]}</button>`).join("");
+  document.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{cur=+b.dataset.gr;draw()});
+  let h="<thead><tr><th></th>"+"ABCDEF".split("").map(g=>`<th class="${g===x||g===y?"hl":""}">${g}</th>`).join("")+"</tr></thead><tbody>";
+  feats.forEach((f,i)=>{const diff=G[x][i]!==G[y][i];h+=`<tr class="${diff?"diff":""}"><td>${f}</td>`+"ABCDEF".split("").map(g=>`<td class="${g===x||g===y?"hl":""}">${G[g][i]?"●":""}</td>`).join("")+"</tr>"});
+  $("#gr-table").innerHTML=h+"</tbody>";$("#gr-note").textContent=note;}
+ draw();})();
+</script>
+
+</body>
+</html>

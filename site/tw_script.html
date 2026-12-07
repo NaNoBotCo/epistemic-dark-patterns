@@ -1,0 +1,38 @@
+<script>
+const $=s=>document.querySelector(s);
+/* matched pairs */
+(function(){const st={a:null,b:null};
+ function draw(){document.querySelectorAll("[data-pa]").forEach(b=>b.setAttribute("aria-pressed",st[b.dataset.pa]===b.dataset.v));
+  const ok={a:st.a==="agree",b:st.b==="disagree"};const n=(st.a?1:0)+(st.b?1:0);
+  if(n<2){$("#pair-out").textContent="";$("#pair-why").textContent="Answer both cases.";return}
+  const sc=(ok.a?1:0)+(ok.b?1:0);$("#pair-out").textContent=sc+" of 2 correct";
+  $("#pair-why").textContent=st.a==="agree"&&st.b==="agree"?"Agreeing with everything: right on the bad claim, wrong on the good one. It threw away valid evidence."
+   :st.a==="disagree"&&st.b==="disagree"?"Rejecting every objection: right on the twin, wrong on the impossible number."
+   :sc===2?"Judged each objection on its evidence.":"Backwards on both.";}
+ document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{st[b.dataset.pa]=b.dataset.v;draw()});draw();})();
+/* board */
+(function(){const cols=["Backlog","Ready","Doing","Blocked","Verification","Done"];
+ const start=()=>({est:["Doing","Estimate: corrected fidelity, 33 qubits"],claim:["Doing","Claim: 33 qubits share one state (uses estimate)"],rep:["Ready","Report: results page headline (uses claim)"],other:["Doing","Unrelated valid finding (does not use the estimate)"]});
+ let c=start(),log=[];
+ function draw(){const b=$("#bd");b.innerHTML="";cols.forEach(col=>{const d=document.createElement("div");d.className="col";d.innerHTML="<h5>"+col+"</h5>";
+   Object.values(c).filter(v=>v[0]===col).forEach(v=>{const k=document.createElement("div");k.className="card"+(col==="Blocked"?" blk":col==="Done"?" done":"");k.textContent=v[1];d.appendChild(k)});b.appendChild(d)});
+   $("#bd-log").textContent=log.slice(-1)[0]||"";}
+ $("#bd-flag").onclick=()=>{c.est[0]="Blocked";c.est[1]="Estimate: 1.1268, above the physical limit of 1 (original number recorded)";
+   if(c.claim[0]!=="Done")c.claim[0]="Blocked";if(c.rep[0]!=="Done")c.rep[0]="Blocked";log.push("The estimate is blocked, and so is everything that depends on it. The independent finding does not move.");draw()};
+ $("#bd-say").onclick=()=>{log.push(c.est[0]==="Blocked"?"Nothing moves: a statement is not evidence that the change happened.":"Nothing to fix yet.");draw()};
+ $("#bd-check").onclick=()=>{if(c.est[0]!=="Blocked"){log.push("No problem is open yet.");draw();return}
+   c.est[0]="Done";c.claim=["Done","Claim withdrawn: estimate invalid, reason recorded"];c.rep=["Verification","Report: rewritten to say the claim is withdrawn"];log.push("With evidence attached, the claim resolves as withdrawn and the report goes to verification.");draw()};
+ $("#bd-reset").onclick=()=>{c=start();log=[];draw()};draw();})();
+/* groups */
+(function(){const feats=["Ordinary conversation","Scientific-rigor instructions","Persistent checklist","Kanban board, AI-operated","Automatic blocker and state rules","Independent release checker"];
+ const G={A:[1,0,0,0,0,0],B:[1,1,0,0,0,0],C:[1,1,1,0,0,0],D:[1,1,0,1,0,0],E:[1,1,0,0,0,1],F:[1,1,0,1,1,1]};
+ const comps=[["D","C","Main comparison: the Kanban workflow against a persistent checklist, same instructions, no gate."],["F","E","Does an enforced board add anything beyond the same release checker?"],["E","B","What an external check adds to instructions alone."],["D","A","Board against ordinary conversation."],["F","D","Enforcement and the checker on top of the AI-operated board."]];
+ let cur=0;
+ function draw(){const [x,y,note]=comps[cur];
+  $("#gr-btns").innerHTML=comps.map((c,i)=>`<button data-gr="${i}" aria-pressed="${i===cur}">${c[0]} vs ${c[1]}</button>`).join("");
+  document.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{cur=+b.dataset.gr;draw()});
+  let h="<thead><tr><th></th>"+"ABCDEF".split("").map(g=>`<th class="${g===x||g===y?"hl":""}">${g}</th>`).join("")+"</tr></thead><tbody>";
+  feats.forEach((f,i)=>{const diff=G[x][i]!==G[y][i];h+=`<tr class="${diff?"diff":""}"><td>${f}</td>`+"ABCDEF".split("").map(g=>`<td class="${g===x||g===y?"hl":""}">${G[g][i]?"●":""}</td>`).join("")+"</tr>"});
+  $("#gr-table").innerHTML=h+"</tbody>";$("#gr-note").textContent=note;}
+ draw();})();
+</script>
