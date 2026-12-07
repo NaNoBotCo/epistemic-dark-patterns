@@ -8,7 +8,7 @@ Manuscript v0.4, 7 December 2026. Private working manuscript; not peer reviewed.
 - `manuscript/Epistemic_Dark_Patterns_v0.4.txt` (plain-text copy)
 
 ## Data
-The two archives the manuscript cites, unchanged. Check with `shasum -a 256 -c data/SHA256SUMS`.
+The two archives the manuscript cites, unchanged. Check with `cd data && shasum -a 256 -c SHA256SUMS`.
 
 | | File | Contents |
 |---|---|---|
