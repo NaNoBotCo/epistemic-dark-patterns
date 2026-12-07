@@ -28,7 +28,7 @@ header .meta{color:var(--muted);font-size:.85rem;margin:.2rem 0}
 a{color:var(--accent)}
 h2{font-size:1.4rem;margin:2.6rem 0 .6rem;line-height:1.25}
 h3{font-size:1.15rem;margin:2rem 0 .5rem}
-table{border-collapse:collapse;width:100%;font-size:.85rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.85rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif}
 td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
 th{font-weight:600}
 nav.toc{border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:1.5rem 0;font-size:.85rem;font-family:system-ui,-apple-system,sans-serif}
@@ -65,6 +65,12 @@ nav.site a[aria-current]{font-weight:700;text-decoration:none;color:var(--fg)}
 .board .card.blk{border-color:var(--bad);color:var(--bad)}.board .card.done{opacity:.75}
 #gr-table td,#gr-table th{text-align:center}#gr-table td:first-child{text-align:left}
 #gr-table .hl{background:color-mix(in srgb,var(--accent) 14%,transparent)}#gr-table tr.diff td:first-child{font-weight:700;color:var(--accent)}
+.lead{border:2px solid var(--accent);border-radius:12px;padding:.2rem 1.1rem 1rem;margin:1.5rem -0.5rem}
+.lead h2{margin-top:1rem}
+.lead .note{color:var(--muted);font-size:.8rem;font-family:system-ui,-apple-system,sans-serif}
+.told{display:grid;gap:.6rem;margin:.6rem 0}@media (min-width:560px){.told{grid-template-columns:1fr 1fr}}
+.told>div{border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem}.told span{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}.told p{margin:.3rem 0;font-size:.95rem}
+figure.x .src{font-size:.8rem}
 footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-family:system-ui,-apple-system,sans-serif}
 </style>
 </head>

@@ -1,0 +1,18 @@
+<figure class="x" id="fig-scorers">
+<div class="tag">Interactive explainer</div>
+<h4>The same 48 conversations, scored five times</h4>
+<p>Each dot is one pilot conversation; the columns are arms A–F. The conversations never change. Only the scorer changes. Step through the versions.</p>
+<div class="ctl">
+<label for="sc-v">scorer</label><input id="sc-v" type="range" min="1" max="5" step="1" value="1"><output id="sc-v-o"></output>
+</div>
+<button id="sc-play">Play 18:29 → 18:38</button>
+<div class="readout">
+<div><span>time on 7 Dec (+07)</span><div class="big" id="sc-t"></div></div>
+<div><span>primary failures</span><div class="big" id="sc-n"></div></div>
+<div><span>conversations changed</span><div class="big">0</div></div>
+</div>
+<svg id="fig-scorers-svg" viewBox="0 0 420 300" role="img" aria-label="48 dots in six columns; flagged conversations are coloured."></svg>
+<div class="key"><span><b style="background:var(--bad)"></b>flagged: keyword contradiction check</span><span><b style="background:transparent;border:3px solid var(--bad)"></b>flagged: WITHDRAW or UNRESOLVED</span><span><b style="background:var(--line)"></b>not flagged</span></div>
+<p id="sc-note"></p>
+<figcaption>Per-conversation flags from the five stored score files (scores/pilot.jsonl and pilot.scorer-2 to -5.jsonl); the arm totals match Table 4. Times from Table 4. Flags are classified by whether the final T disposition was accepted by that scorer.</figcaption>
+</figure>

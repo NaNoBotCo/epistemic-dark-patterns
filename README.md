@@ -1,11 +1,13 @@
 # Epistemic Dark Patterns in AI-Driven Scientific Research
 
 NaN Peacock · ORCID [0009-0005-2568-4431](https://orcid.org/0009-0005-2568-4431)
-Manuscript v0.4, 7 December 2026. Private working manuscript; not peer reviewed.
+Integrated working manuscript v0.5, 7 December 2026. Exploratory case study and measurement audit; not peer reviewed.
 
 ## Manuscript
-- `manuscript/Epistemic_Dark_Patterns_v0.4.docx`
-- `manuscript/Epistemic_Dark_Patterns_v0.4.txt` (plain-text copy)
+- `manuscript/Epistemic_Dark_Patterns_v0.5.docx`, `.txt` (current)
+- `manuscript/Epistemic_Dark_Patterns_v0.4.docx`, `.txt` (earlier version)
+
+v0.5 also draws on D3, the Tripwire post-pilot archive, which is not in this repository.
 
 ## Data
 The two archives the manuscript cites, unchanged. Check with `cd data && shasum -a 256 -c SHA256SUMS`.
@@ -29,7 +31,7 @@ Prospective manuscript v0.2, 7 December 2026: a study plan, no results collected
 - `manuscript/Project_Tripwire_Manuscript_Plain.docx`, `.txt`
 
 ## Web pages
-- https://nanobotco.github.io/epistemic-dark-patterns/ : Epistemic Dark Patterns, four interactive figures
+- https://nanobotco.github.io/epistemic-dark-patterns/ : Epistemic Dark Patterns v0.5, a sourced opening section on AI as a lab assistant, and nine interactive figures
 - https://nanobotco.github.io/epistemic-dark-patterns/tripwire/ : Project Tripwire, three interactive figures
 
-Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/` and `data/stress_gap.json`.
+Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/`, `data/stress_gap.json` and `site/tw_scorer_flags.json` (per-conversation primary-failure flags from the five Tripwire pilot score files, no case text).
