@@ -23,3 +23,6 @@ The companion verification script the manuscript mentions is not in this reposit
 
 ## Notes
 - `notes/2026-12-07-safeguard-reasoning-extraction.txt`: a Sonnet 5.5 safeguard blocked a research harness's request for "your reasoning" (label `reasoning_extraction`). Recorded during Project Tripwire, whose files are not in this repository.
+
+## Web page
+https://nanobotco.github.io/epistemic-dark-patterns/ : the manuscript with four interactive figures. Built by `python3 site/build.py` (needs pandoc) from the .docx, `site/template.html`, `site/fig_*.html` and `data/stress_gap.json`.

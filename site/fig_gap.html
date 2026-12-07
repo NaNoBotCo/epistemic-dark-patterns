@@ -1,0 +1,12 @@
+<figure class="x" id="fig-gap">
+<div class="tag">Interactive explainer</div>
+<h4>The gap test, run by run</h4>
+<p>Target true fidelity 0.5; negative control 0.449. In each simulated run the experiment’s readout errors are a fixed fraction of what calibration measured. Each dot is one of the 100 runs, from the archive’s stress_gap.json. Pick the fraction.</p>
+<div>
+<button data-gap="drift95">0.95 (5% lower)</button><button data-gap="drift90">0.90 (10% lower)</button><button data-gap="drift">0.80 (20% lower)</button>
+</div>
+<div class="dots" id="gap-dots" role="img" aria-label="100 runs coloured by outcome"></div>
+<div class="key" id="gap-key"></div>
+<p>Mean target score: <strong id="gap-mean"></strong> (true value 0.500)</p>
+<figcaption>Every conditional evidence here is a false positive. A small mismatch passes most checks and inflates the score; a large one trips the checks. Simulated conditions, not measured Kingston noise.</figcaption>
+</figure>
