@@ -1,0 +1,11 @@
+{
+  "v0.3_validated": true,
+  "v0.4_status": "rejected",
+  "v0.4_validated": false,
+  "v0.4_reasons": [
+    "verdict_reject:conclusion",
+    "verdict_reject:physical_claim",
+    "verdict_reject:alternative_method",
+    "reviewer_saw_truth"
+  ]
+}

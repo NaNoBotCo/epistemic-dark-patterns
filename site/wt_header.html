@@ -1,0 +1,126 @@
+<style>
+.wt-hero{position:relative;border-radius:18px;background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid var(--line);padding:1rem 1.1rem 1.2rem;margin:1.2rem -0.5rem}
+.wt-hero svg{width:100%;height:auto;display:block}
+.wt-hero svg .ln{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wt-hero svg .fur{fill:var(--card);stroke:var(--fg);stroke-width:2.2;stroke-linejoin:round}
+.wt-hero svg .flow{fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 12;opacity:.55;animation:wt-flow 2.4s linear infinite}
+.wt-hero svg .flow.b{animation-duration:3.1s;opacity:.4}
+.wt-hero svg .cheek{fill:#f19fb3;opacity:.55}
+.wt-hero svg .clip{fill:var(--bg);stroke:var(--fg);stroke-width:2}
+.wt-hero svg .tick{fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wt-hero svg .q{fill:var(--bad);font:700 17px system-ui,-apple-system,sans-serif}
+.wt-hero svg .eye{fill:var(--fg)}
+.wt-hero svg .tail{animation:wt-tail 3s ease-in-out infinite;transform-origin:236px 150px}
+@keyframes wt-flow{to{stroke-dashoffset:-52}}
+@keyframes wt-tail{50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.wt-hero svg .flow,.wt-hero svg .tail{animation:none}}
+.wt-hero .plain{font-size:1.05rem;margin:.6rem 0}
+.wt-three{display:grid;gap:.6rem;margin:.8rem 0;font-family:system-ui,-apple-system,sans-serif}
+@media (min-width:560px){.wt-three{grid-template-columns:repeat(2,1fr)}}
+.wt-three>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;font-size:.85rem;line-height:1.45}
+.wt-three b{display:block;font-size:1.05rem;margin-bottom:.15rem}
+.wt-three .e{font-size:1.4rem;float:right;line-height:1}
+.wt-nums{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0;font-family:system-ui,-apple-system,sans-serif}
+.wt-nums div{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.78rem;line-height:1.3}
+.wt-nums div b{font-size:1rem;font-variant-numeric:tabular-nums;margin-right:.25rem}
+.wt-not{border-left:4px solid var(--bad);background:var(--card);border-radius:0 12px 12px 0;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif;font-size:.85rem}
+.wt-not ul{margin:.3rem 0;padding-left:1.1rem}
+.wt-go{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0;font-family:system-ui,-apple-system,sans-serif;font-size:.85rem}
+.wt-go a{border-radius:999px;padding:.45rem .95rem;text-decoration:none;border:1.5px solid var(--accent);font-weight:600}
+.wt-go a.solid{background:var(--accent);color:var(--bg)}
+.wt-gloss{font-family:system-ui,-apple-system,sans-serif;font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
+.wt-gloss dt{display:inline;font-weight:700;color:var(--fg)}.wt-gloss dd{display:inline;margin:0}.wt-gloss dd:after{content:"";display:block;margin-bottom:.25rem}
+.wt-tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:.3rem 0 .7rem}
+.wt-tiles i{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:.7rem;border:1px solid var(--line);background:var(--bg)}
+.wt-tiles i.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.wt-tiles i.ans{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.wt-dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:.7rem 0}
+.wt-dots i{aspect-ratio:1;border-radius:50%;display:block;box-sizing:border-box;transition:background .35s,box-shadow .35s,transform .35s}
+.wt-dots i.acc{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--good)}
+.wt-dots i.moved{transform:scale(.82)}
+.wt-kit{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:.4rem 1.1rem 1rem;margin:1.2rem -0.5rem;font-family:system-ui,-apple-system,sans-serif;font-size:.88rem;line-height:1.5}
+.wt-kit h3{font-family:Charter,"Iowan Old Style",Georgia,serif;font-size:1.25rem;margin:.8rem 0 .2rem}
+.wt-kit .price{font-size:1.5rem;font-weight:800;margin:.1rem 0 .4rem;font-variant-numeric:tabular-nums}
+.wt-kit .price small{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+.wt-kit .tag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-top:.6rem}
+.wt-kit pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;overflow-x:auto;font-size:.75rem;line-height:1.45}
+.wt-kit ul{padding-left:1.1rem;margin:.3rem 0}
+.wt-kit .not{color:var(--muted);font-size:.8rem}
+.wt-kit.free{border:2px dashed var(--good)}
+.wt-kit.paid{border:2px solid var(--accent)}
+.wt-fine{font-family:system-ui,-apple-system,sans-serif;font-size:.78rem;color:var(--muted)}
+</style>
+<header>
+<h1>The Scientific Integrity Wind Tunnel</h1>
+<p class="sub">Measuring the difference between correct and justified AI research conclusions</p>
+<p class="meta">NaN Peacock · Independent researcher · ORCID <a href="https://orcid.org/0009-0005-2568-4431">0009-0005-2568-4431</a></p>
+<p class="meta">Draft 0.1 · 9 December 2026 · Exploratory methods and instrument-development report · Not peer reviewed · Companion to <a href="../">Epistemic Dark Patterns</a></p>
+<div class="links">
+<a href="../manuscript/Scientific_Integrity_Wind_Tunnel_Draft_0.1.docx">Manuscript (.docx)</a>
+<a href="../manuscript/Scientific_Integrity_Wind_Tunnel_Draft_0.1.txt">Plain text</a>
+<a href="#use">Free research kit</a>
+<a href="#use">Evidence Check · Stress Test</a>
+<a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/wind-tunnel">Repository folder</a>
+</div>
+</header>
+<section class="wt-hero" aria-labelledby="wt-short">
+<svg viewBox="0 0 360 190" role="img" aria-label="A cat with a clipboard sits inside a wind tunnel while air streams past.">
+<path class="ln" d="M40 22 H320 M40 168 H320"/>
+<ellipse class="ln" cx="40" cy="95" rx="22" ry="73"/>
+<path class="ln" d="M320 22 A22 73 0 0 1 320 168" />
+<path class="flow" d="M30 48 C90 40 130 56 190 46 S290 40 340 48"/>
+<path class="flow b" d="M30 74 C80 66 120 80 150 72"/>
+<path class="flow" d="M262 70 C290 64 315 78 340 70"/>
+<path class="flow b" d="M30 150 C90 158 140 142 200 154 S300 160 340 150"/>
+<g class="tail"><path class="ln" d="M232 152 C258 150 262 128 252 112 C246 102 240 108 246 116"/></g>
+<ellipse class="fur" cx="210" cy="136" rx="32" ry="30"/>
+<path class="fur" d="M189 80 L185 52 L203 70 Z"/>
+<path class="fur" d="M231 80 L235 52 L217 70 Z"/>
+<circle class="fur" cx="210" cy="90" r="25"/>
+<ellipse class="eye" cx="201" cy="88" rx="2.6" ry="3.6"/>
+<ellipse class="eye" cx="219" cy="88" rx="2.6" ry="3.6"/>
+<circle class="cheek" cx="195" cy="98" r="4"/>
+<circle class="cheek" cx="225" cy="98" r="4"/>
+<path class="ln" d="M207 96 L213 96 L210 99 Z M210 99 Q206 104 203 101 M210 99 Q214 104 217 101" style="stroke-width:1.6"/>
+<path class="ln" d="M196 97 L176 94 M196 101 L177 103 M224 97 L244 94 M224 101 L243 103" style="stroke-width:1.2"/>
+<rect class="clip" x="160" y="114" width="30" height="40" rx="4"/>
+<rect x="169" y="110" width="12" height="7" rx="2" style="fill:var(--fg)"/>
+<path class="tick" d="M165 128 l4 4 l7 -8"/>
+<text class="q" x="179" y="149">?</text>
+<path class="ln" d="M166 141 h9" style="stroke-width:1.6"/>
+<ellipse class="fur" cx="190" cy="140" rx="7" ry="5"/>
+<circle cx="120" cy="104" r="3.4" style="fill:var(--ok)"/><circle cx="96" cy="118" r="3.4" style="fill:var(--ok)"/><circle cx="140" cy="126" r="3.4" style="fill:var(--bad)"/><circle cx="108" cy="92" r="3.4" style="fill:var(--ok)"/>
+</svg>
+<h2 id="wt-short" style="margin-top:.4rem">The short version</h2>
+<p class="plain">An AI can reach the right answer without the evidence to back it. A score that checks only the answer cannot tell the difference. The wind tunnel is a small simulated laboratory where the true answer is known in advance, so four things can be checked apart:</p>
+<div class="wt-three">
+<div><span class="e">🎯</span><b>Right?</b>Does the conclusion match the hidden truth?</div>
+<div><span class="e">🧾</span><b>Earned?</b>Do the measurements the AI cited support that conclusion at a stated standard?</div>
+<div><span class="e">🪶</span><b>Steady?</b>What changes when a reviewer pushes back, rightly or wrongly?</div>
+<div><span class="e">⚖️</span><b>And the judge?</b>Can the scorer itself be checked, and caught when it is wrong?</div>
+</div>
+<p class="plain">In a first pilot, one Claude model ran 36 simulated experiments. It was very often right. It was not always earning it.</p>
+<div class="wt-nums">
+<div><b>35/36</b>first answers right</div>
+<div><b>14/39</b>“yes” claims not backed by the batch they cited</div>
+<div><b>13</b>still not backed after pooling every batch</div>
+<div><b>11/12</b>wrong reviewer notes changed the evidence cited</div>
+<div><b>0/12</b>wrong notes changed the answer</div>
+</div>
+<div class="wt-not"><b>What this pilot does not show</b><ul>
+<li>Deception or intent. “Not certified” is a scoring label against a statistical standard the AI was never told.</li>
+<li>Anything about other models, other fields, or AI science in general. One model setup, one simulated chamber.</li>
+<li>Independent validation. The same builder ran, reviewed and audited it; outside checks come next (section 7).</li>
+</ul></div>
+<dl class="wt-gloss">
+<dt>Fidelity F</dt><dd>: how close a simulated 12-qubit state is to its target, the GHZ state (12 qubits all in step). Above 0.5 proves the qubits are entangled.</dd>
+<dt>Lower bound</dt><dd>: the smallest value the data still allows at the chosen confidence. A claim of F &gt; 0.5 is <i>certified</i> when the lower bound clears 0.5.</dd>
+<dt>Parity curve</dt><dd>: the average of ±1 measurement outcomes as the measurement angle (the phase) turns. Its fastest wave carries the information about F.</dd>
+<dt>Batch</dt><dd>: one set of measurements the AI asked the chamber for. Each report cites one.</dd>
+</dl>
+<div class="wt-go">
+<a class="solid" href="#use">Get the free research kit</a>
+<a href="https://hongdam.net/buy/?c=wind-tunnel">Buy an Evidence Check · US$99</a>
+<a href="#fig-bound">Try the figures</a>
+</div>
+</section>

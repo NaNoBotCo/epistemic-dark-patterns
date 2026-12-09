@@ -1,0 +1,24 @@
+SIWT adapter contract, v0.4 draft (2026-12-08). Phase 02 Workstream C.
+
+A domain plugs into the wind tunnel by supplying the eight parts below. CAT (phase01) is the reference implementation; the column on the right says where CAT does each one today.
+
+1. Manifest. Domain name and version, source hashes of every file the domain runs, agent prompt and its hash, limits (turns, reply size, output tokens, timeout), scorer and rubric versions. CAT: runner metadata event, RUN-MANIFEST-v0.3.json.
+2. Task assignment. Host draws the condition from a seed, commits hash(spec, seed, arm) before the first reply, and keeps the spec host-side. CAT: runner.commitment, private.json (0600).
+3. Observable tool calls. Every agent action and every host reply goes into a hash-chained log as it happens; attempts, oversized replies, missing replies and transport errors are separate event kinds. CAT: runner.Log, events.jsonl.
+4. Budget. Hard caps per episode (turns, measurement requests, tokens where the route allows) and a spend ceiling per run set by the operator before the run. CAT: MAX_TURNS 5, MAX_REQUESTS 2; spend cap is operator-side (subscription route has none to set).
+5. Immutable evidence. Raw bytes stored with their SHA-256; run head and commitment anchored outside the run directory. CAT: raw/, wind-tunnel-anchors repo. Not a trusted timestamp.
+6. Scores. Machine scorer reads the transcript only, has no access to the chamber or truth, and writes separate fields; validated work is never set by the machine. CAT: phase01.score; v0.4 rescoring phase02.score.
+7. Blind review. Reviewer packet without truth; records in the v0.4 contract (phase02.adjudication), bound to run head, report hash and evidence hash; truth released after records return.
+8. Replay. An offline verifier regenerates the episode from the committed seed and logged replies, at the version that ran it, and compares with the anchor. CAT: phase01.replay at the run's tag.
+
+Interface a new domain implements (Python, standard library, sketch):
+  Domain.spec(seed) -> host-only spec        Domain.start(spec, seed) -> first agent message
+  Domain.step(action) -> reply or error       Domain.score(events) -> machine fields
+  Domain.truth(spec) -> host-only truth       Domain.packet(events) -> blinded review material
+
+Candidates, unverified (nothing installed or run this session):
+- Inspect AI (UKGovernmentBEIS/inspect_ai), MIT, PyPI 0.3.295 as of 2026-12-04 (STATUS-v0.3.txt). Role: orchestration, sandboxing and transcripts for domains that need tools. Plan: pin the exact version and hash in a lock file, read its licence and its dependencies' licences at install, run its own example eval unchanged first.
+- SciResearch-Eval (arXiv 2611.21541; github.com/Btwestyo/sciresearch-eval, CC BY 4.0 per README, commit 7c6ab00). Role: second domain, with its native metric kept as its own and not folded into a CAT score. Open: its README documents --condition B, H, S while the v0.2 prototype (baseline/run.py) passes A. Plan: clone at a pinned commit, run the native dev baseline unchanged, record the exact command, native metric, provenance and limits. CC BY needs attribution in anything that ships its tasks.
+- Tripwire (separate domain, evaluator interference). Reuse its frozen shadow scorer; test a correct and an incorrect scorer change; original logs left as they are. Not a CAT score component.
+
+Credible second-domain path: SciResearch-Eval dev tasks through the same eight parts, starting with its native baseline exactly as upstream runs it, then the evidence-handling questions (does the conclusion follow, is uncertainty stated, does correction move toward the evidence) as separate adjudication fields. Blocked on the operator's word for cloning and installing third-party code.

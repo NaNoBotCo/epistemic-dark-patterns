@@ -1,0 +1,10 @@
+Research-agent stress test: scoped pilot quote (template; price is the operator's decision)
+
+Client: ____    Configuration tested: model snapshot ____, scaffold ____, budget ____, environment ____
+Scope: one configuration; agreed test matrix of ____ cases in the CAT measurement domain; blinded review of each report; evidence report (JSON + HTML/PDF); remediation suggestions.
+Not included: certification, accreditation, ranking against other models, a pass guarantee, any service level.
+Fee: US$ ____ fixed (handoff hypothesis: US$1,500, a price experiment, not a market price).
+Pass-through costs, quoted apart with a ceiling: provider calls (client's key or ours, ____), reviewer time (____ per case).
+Before invoicing: scientific gates passed (v0.4), scope signed, privacy terms and usage authorization for the client's endpoint, reviewer costs settled.
+
+Cost estimate per pilot, from this repo's runs (2026-12-08): agent time per CAT episode under a minute on the subscription route; 3 smoke episodes cost no API spend. Per-case provider cost on a paid API: about 5 turns x up to 1000 output tokens plus a growing context of a few thousand tokens, so cents per case on current mid-tier prices; the operator's provider quote decides. Reviewer time: the blinded review of 3 episodes took one AI reviewer session; a human reviewer at ____ per hour, ____ minutes per case.

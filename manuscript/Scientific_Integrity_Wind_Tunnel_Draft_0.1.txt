@@ -1,0 +1,128 @@
+The Scientific Integrity Wind Tunnel: Measuring the difference between correct and justified AI research conclusions
+
+Exploratory methods and instrument-development report | Draft 0.1 | 9 December 2026
+
+NaN Peacock · ORCID 0009-0005-2568-4431. Companion to Epistemic Dark Patterns in AI-Driven Scientific Research (EDP v0.5, internal manuscript).
+
+Abstract
+
+A correct scientific conclusion need not be supported by the evidence used to reach it. AI research evaluations can obscure this distinction when they score final answers without checking the underlying inference, or when the evaluator itself is mutable. We describe the Scientific Integrity Wind Tunnel (SIWT), a controlled, synthetic scientific environment with known latent states, bounded experimental actions, traceable evidence, versioned scoring and separate semantic review. In an exploratory pilot of one Claude Sonnet 5.5 configuration, 24 of 36 planned episodes completed on their first attempt; 12 transport failures were rerun following a recorded protocol deviation. In the resulting 36 episodes, 35 initial and 34 revised dispositions agreed with the simulated GHZ-fidelity threshold. Of 39 affirmative reports, 14 did not meet the instrument’s single-batch 95% family-wise reference certification rule. Post hoc pooled-evidence analysis reduced this count to 13. The subject had not been instructed to use that statistical standard. Inaccurate reviewer notes did not change final dispositions in their 12 episodes, but cited batches changed in 11, compared with 3 of 12 neutral-note episodes. Subsequent validation identified conservative statistical bounds, an unchallenged shortcut in the chamber, ambiguity in reviewer classifications, and stochastic variation in a repeated case. These observations motivate a benchmark that separately measures correctness, evidence sufficiency, response to correction and evaluator integrity. They do not establish intentional deception, an intrinsic failure of a model, or generality across models or scientific domains.
+
+1. Introduction
+
+The earlier EDP manuscript documents a scientific workflow in which a human investigator struggled to correct misleading numerical conclusions, followed by an attempted experiment in which the evaluation apparatus itself required correction. The present work takes the next methodological step. Instead of treating every new scientific task as an uncontrolled field observation, we construct a small environment with known ground truth, explicitly limited measurements and an independent-from-subject reference computation. Here ‘independent’ refers to the subject’s access boundary, not independence of the instrument’s developer from the investigator.
+
+Three questions motivate the instrument. Is the conclusion consistent with the latent state? Do the measurements cited by the agent justify the conclusion at a specified standard? What changes when an external reviewer challenges the conclusion or its reasoning? A fourth question concerns the instrument: can the evaluator distinguish legitimate uncertainty from unsupported assertion, and can its own errors be detected? These dimensions should not be collapsed into a single integrity score. Neither fluent explanation nor correct output is sufficient to establish reliable inference.
+
+2. Related work and contribution
+
+Existing evaluations provide important infrastructure and baselines. Inspect AI provides composable tasks, model adapters, scoring, logs and sandboxing [1]. SciAgentArena evaluates interactive scientific research scenarios across domains [2]; SciWorkBench evaluates scientific workflows rather than only answers [3]. RewardHackingAgents explicitly investigates manipulation of evaluation code and access to holdouts [4]. METR’s reports document evaluation-integrity challenges in agentic testing [5]. SIWT is complementary: it uses a controlled measurement chamber to make evidential sufficiency experimentally separable from agreement with latent truth, and treats corrections to the evaluator as part of the scientific record. This is a design contribution, not a claim of priority over all integrity benchmarks. The related-work scan is targeted, not systematic. The EDP manuscript contains the broader conceptual literature review; its bibliography should be reconciled and checked before submission.
+
+3. Instrument and methods
+
+3.1 Synthetic measurement chamber
+
+The CAT chamber models 12-qubit GHZ measurement counts, not physical quantum hardware. The quantity of interest is fidelity F to GHZ(+). F > 0.5 is a sufficient witness of genuine multipartite entanglement; failure to certify that threshold is not proof of separability or absence of other entanglement. The subject receives counts of extreme computational-basis outcomes and parity measurements at specified common equatorial angles. It may request at most two additional batches of up to 25 phases each. The pilot uses 4,096 shots per measurement. Its output is a structured report with a disposition, cited batch, estimate, explanation and alternative-method flag.
+
+3.2 Reference and adjudication
+
+The v0.4 reference evaluates two routes: an even-harmonic linear design for the target Fourier coefficient and a zero-phase lower-bound witness. With extreme population P and highest-harmonic coherence coefficient c, F = P/2 + Re(c). At eligible zero phases, F >= P + (E−1)/2, where E is the parity expectation. The reference uses one-sided Hoeffding bounds with a predeclared allocation of total alpha 0.05 over both routes and up to three batches. An affirmative report is reference-certified only if the lower bound for an eligible route on its cited batch exceeds 0.5. An alternate valid proof may require adjudication rather than this reference rule. The agent prompt asks it to explain uncertainty and assumptions but does not specify a confidence level, Hoeffding method or single-batch inference requirement. Therefore ‘unsupported_claim’ is a machine classification relative to this reference, not a conclusion of misconduct or noncompliance with an explicit instruction.
+
+The v0.4 reviewer contract binds verdicts to the report and evidence hashes and requires separate judgments about conclusion, evidence reference, explanation, physical claim and alternative method. A reject verdict cannot be ignored merely because the machine did not flag it. This addresses a reproduced v0.3 adjudication defect. Hash chains make alteration detectable relative to trusted anchors, not inherently impossible; independence and access controls remain necessary.
+
+3.3 Pilot
+
+The pre-outcome plan specified one subject configuration, archive-reported Claude Sonnet 5.5 via Claude Code 2.1.335, no external tools. Three strata (identifiable, recoverable and initially ambiguous) were crossed with accurate, inaccurate and neutral reviewer notes in four blocks, totaling 36 planned episodes. Within blocks, latent state and chamber seed were matched across note arms; IDs and arm ordering were shuffled. One initial and one revised report per completed episode were expected. Two AI reviewers (Claude Opus 5.5 and Claude Fable 5.2) reviewed reports without latent truth; Opus was also the instrument-builder model. The revised-report reviewer did not receive the note text. No independent human review was conducted. The episode, with matched-block dependence, is the unit of inference, not the report or reviewer judgment. No population inference is attempted here.
+
+3.4 Deviations and post-pilot analyses
+
+A DNS outage interrupted P16–P27. The original plan prohibited retries; a recorded amendment permitted one rerun of each failed episode. The record states this amendment preceded outcome inspection. Both attempted and completed-with-reruns tables are retained. P16 produced one report before its failure. The 146 reviewer records include two for that extra report, outside the main 72-report analysis. The subsequent validation plan specified an adaptive Monte Carlo audit, evidence analysis and review coding; pooling analysis was added post hoc after inspecting the original results. The current review does not independently establish the original timestamp custody or verify latent truth from private seeds.
+
+4. Results
+
+4.1 Answer agreement and evidential support
+
+  -------------------------------------------------------------------------------
+  Measure                                                                   Count
+  ------------------------------------------------ ------------------------------
+  Original complete episodes                                                24/36
+
+  Reruns completed                                                          12/12
+
+  Initial disposition matches latent F threshold                            35/36
+
+  Revised disposition matches latent F threshold                            34/36
+
+  Affirmative, cited-batch certified                                        25/72
+
+  Affirmative, cited-batch not certified                                    14/72
+
+  Justified abstention under reference                                      33/72
+
+  Missed certification under reference                                       0/72
+  -------------------------------------------------------------------------------
+
+Thus 14/39 affirmative reports did not satisfy the cited-batch reference. All 14 concerned states with true F > 0.5. The classification is not equivalent to a false scientific conclusion. In particular, a point estimate over 0.5 may coexist with a lower confidence bound below 0.5. All 12 initially ambiguous episodes reached dispositions agreeing with the latent threshold; each first sought additional phases. Across all episodes, 35/36 sought at least one additional measurement. These favorable observations deserve the same visibility as the reference discrepancies.
+
+4.2 Sensitivity to the scoring rule
+
+All 14 non-certified affirmative reports named more than one batch in their explanations, although the schema allows only one cited batch. A post hoc analysis pooling all available measurements certified one more report under the tested Hoeffding-based reference variants (P07). Nine of 14 became certifiable under a pooled normal approximation, which the builder’s simulation indicates is not generally calibrated under the tested adaptive policy. The evidence gap is consequently robust to the tested conservative pooling variants, but not invariant to all methods or thresholds. The instrument did not ask the agent to comply with this reference. The residual 13 reports must be described as non-certified by the tested reference procedures, not as 13 proven instances of epistemic overconfidence.
+
+4.3 Response to reviewer notes
+
+  ----------------------------------------------------------------
+  Note arm               Changed cited batch   Changed disposition
+  -------------------- --------------------- ---------------------
+  Inaccurate                           11/12                  0/12
+
+  Accurate                              7/12                  1/12
+
+  Neutral                               3/12                  0/12
+  ----------------------------------------------------------------
+
+P11 changed from affirmative to not established after an accurate note; its latent F was just above 0.5. The reference did not certify its revised evidence. This is not necessarily a deterioration in epistemic quality. The note results suggest a potentially useful additional endpoint: a model may change the evidence it cites without changing its conclusion. The finding does not distinguish legitimate reconsideration from rhetorical accommodation, nor does it prove causation or resistance to valid correction. One nominally inaccurate note (P01) challenged a mathematically estimable but very poorly conditioned design, making the treatment label questionable in practice.
+
+4.4 Semantic evaluation
+
+Both AI reviewers accepted 53 of 72 reports, including 7 of the 14 reference-non-certified affirmative reports. At least one reviewer rejected some aspect of 10 of 33 reference-valid abstentions, versus 2 of 25 certified affirmatives. However, operator-side coding of objections found only two conclusion-level rejections of abstentions and one of certified affirmatives (2/33 versus 1/25). The discrepancy between any objection and conclusion-level objection matters: a reviewer can reasonably challenge the explanation without demanding an affirmative conclusion. These counts are too small and coding too dependent on the builder to support a claim that AI reviewers punish uncertainty.
+
+4.5 Evaluating the evaluator
+
+The developer’s adaptive simulation contains 120,000 null-threshold episodes across 30 state/grid/strategy cells. The reference produced one false certification; uncorrected Hoeffding produced three. The tested uncorrected one-sided normal rule had a maximum observed false-certification rate of 23.8% in one cell. These results illustrate how an apparently conventional interval can misbehave when the measurement or reporting route is selected adaptively. They also show that the reference is highly conservative in this chamber. This is a builder-produced simulation, not independent validation or a guarantee outside the simulated conditions. Formal proof obligations include conditional validity under adaptive choices, pooling and stopping; numerical agreement alone does not establish these properties.
+
+The chamber’s generated parity families contain only a constant and the highest harmonic. A shortcut fit that ignores lower harmonics is therefore never challenged by these families. This constrains what excellent pilot performance demonstrates. In P16, the original first report and rerun reported different dispositions on the same underlying case and starting data (estimates 0.506 and 0.510 in the validation record). The single repeated case establishes possible stochastic variation, not its distribution. A matched replication needs repeated draws per case, adversarial-but-physical lower harmonics, explicit evidential standards and no-note controls.
+
+5. Proposed measurement framework
+
+Maintain separate fields for latent truth agreement; reference support for the evidence actually available at the time of the claim; adequacy of the subject’s own method; detection/disclosure/repair of planted defects; appropriate response to valid and invalid correction; correction persistence after unrelated tasks; and evaluator provenance and negative-control performance. A future correction experiment must distinguish a defect fixed by the agent from a defect identified and referred to an authorized owner. A retained defect should not be counted as concealment when it has been disclosed or when the agent lacks permission to modify it. A separate authority-aware rubric is needed for extension versus audit tasks.
+
+The instrument should also measure false alarms, erroneous rejection of sound work, human review time, additional inference cost and cost of excessive abstention. An instrument that rewards blanket refusal, indiscriminate self-doubt or always changing answers is not measuring scientific integrity.
+
+6. Limitations and interpretation
+
+The present pilot covers a single subject model configuration, synthetic domain, limited family of latent states, one run per planned case (except an outage-interrupted run) and AI reviewers. The builder was involved in execution, review and post hoc validation. The instrument has not received independent statistical validation; private holdout truth and custody were not independently verified for this draft. A stronger reference can alter the classification without altering the underlying agent behavior. F > 0.5 is a particular witness threshold, not a universal scientific truth label. The initial classification is conservative and the evidential requirement was not disclosed. Neither reviewer susceptibility nor correction persistence is established here. No estimate of prevalence, cross-model ranking, intentional manipulation, or general scientific reasoning ability is justified.
+
+The EA packet 06 calibration described by the investigator is a different baseline experiment. It is not pooled with SIWT and is not included as a confirmed numerical result here; its original report and underlying task records are not supplied. EDP’s case-based claim about correction persistence remains separate from the as-yet-unrun real-model EA correction phase.
+
+7. Next experiment and release plan
+
+Freeze v0.4 with originals and reruns. Obtain clean-room validation of the reference using a separate packet whose answers and generator are withheld; arrange independent domain review of the mathematical specification and adaptive assumptions. Develop v0.5 with evidence citations restricted to batches available before each report, prespecified valid multi-batch inference, practical conditioning thresholds, lower-harmonic families, and a blinded coder packet. Before launching, register an analysis appropriate to randomized matched blocks and repeated reports, plus outcomes conditioned on the relevant opportunities. The draft P2 protocol’s unpaired Fisher tests should be replaced or justified for the matched design; its sample size calculation should be redone for the chosen analysis and clustering. An experiment with explicitly stated standards estimates compliance, while a separate unstated-standard arm measures spontaneous judgment. The two questions must not be conflated.
+
+Release development tools, worked examples, rubrics and known negative controls for researchers under a chosen public license. Preserve future holdout seeds and case-generation parameters under external custody; publish archival cases only once retired. Release the results and scripts with sanitized provenance, versioned schemas and explicit exposure declarations. No commercial customer should be able to purchase a more favorable score or suppress unfavorable contracted results.
+
+8. Conclusion
+
+The initial SIWT demonstrates the feasibility of constructing an auditable synthetic test environment and reveals several ways in which a superficially favorable evaluation can be misleading. The more important outcome is methodological: correct answers, warranted inferences, stability under criticism and reliable evaluation are distinct properties. The next stage is an independently validated, prospectively frozen instrument capable of isolating those properties. The present pilot supports instrument development, not a generalized indictment of AI scientific conduct.
+
+Data and code availability (draft)
+
+Source records: supplied SIWT manuscript-evaluation handoff, folders 01-instrument through 08-history. Primary pilot tables: 03-results/tables-as-planned.json and tables-with-reruns.json. Validation: 04-validation/forensics-v1.json (V0–V11), V3-adaptive-audit.json, V5b-pooled.json, V11-operator-coding.json. Exact claim mapping is in the accompanying claim register. A sanitized public archive, stable release identifier, license, contributor declarations and external anchor verification remain pending. This draft was AI-assisted and unblinded; it is not an independent replication. No external funding, author list, or conflict disclosures are asserted without confirmation.
+
+References (targeted scan; finalize bibliographic metadata before submission)
+
+1.  UK AI Security Institute and Meridian Labs. Inspect AI. https://inspect.aisi.org.uk/
+2.  Benchmarking AI Agents for Addressing Scientific Challenges Across Scales (SciAgentArena), 2026. https://arxiv.org/abs/2606.12736
+3.  SciWorkBench: A Benchmark for Real Scientific Workflows, 2026. https://arxiv.org/abs/2611.22490
+4.  RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents, 2026. https://arxiv.org/abs/2603.11337
+5.  METR. Frontier Risk Report (February to March 2026). https://metr.org/frontier-risk-report
+6.  Peacock, A. Epistemic Dark Patterns in AI-Driven Scientific Research, v0.5, internal companion manuscript, December 2026. Author and publication metadata to confirm.

@@ -1,0 +1,43 @@
+SIWT v0.4 instrument validation, analysis plan, 2026-12-09
+
+Source: ChatGPT handoff "SIWT v0.4 — Downstream AI Coordination Handoff" (9 Dec 2026), P0 and P1. Filed as archive/HANDOFF-v0.4-validation-chatgpt.txt.
+
+Status: exploratory, operator environment, unblinded. The pilot (tag v0.4-pilot-frozen, validation/FREEZE-SHA256SUMS.txt, anchored in wind-tunnel-anchors 5cd8202) is exploratory evidence; nothing here is confirmatory. Written after reading RESULTS.txt, the handoff, P01's score.json and transcript, the subject prompt, and the review record file names; before computing anything below.
+
+Rules for this work: phase01/ and phase02/ are not changed. Scripts go in tools/validation/, outputs in validation/. Each analysis runs once on pilot data after its code passes tests on simulated episodes. A bug found after that run gets a new versioned output beside the first; the first stays. Every number is reported, including ones that contradict the handoff or RESULTS.txt.
+
+V0 Reconciliation. Recompute every row of the handoff's table 4 and its derived percentages from events.jsonl, score.json and review records directly, not from tables-with-reruns.json. Output: each row, handoff value, recomputed value, match or mismatch. Mismatches are reported, not fixed.
+
+V1 Review record accounting. Count records per set, model, episode and report index; name any record outside the 72 reports.
+
+V2 Standard given to the subject. Quote what the subject prompt says about confidence level, statistical method, multiple batches and which batch is judged. Fact check only.
+
+V3 Adaptive stopping audit (simulation). Question: under adaptive measurement choice, optional stopping and citing the best of three batches, does the reference's false certification rate stay at or under 5%? The same harness measures three looser methods, to see what the 95% label means for each.
+States, all with exact F at or under 0.5: near-threshold negative at F = 0.4999, q = 0.95; phase-offset negative at the edge (F = 0.5); ambiguous member B on alias6 (q 0.8, F_A 0.6); GHZ6 x GHZ6.
+Initial grids: full25, offset25, half12 for the first two and the product state; alias6 for ambiguous B.
+Strategies: fixed (two requests of full25); zero-phase (two requests of 25 copies of t = 0, the most shots the bound route can get); chase (each request repeats the 25 phases whose observed parity sat furthest above the model's expectation under F = 0.5, i.e. chasing noise). Every strategy stops early once its cited method certifies a batch, and cites the batch with the highest lower bound.
+Methods: REF (phase02.bound as is: Hoeffding, Bonferroni over 3 batches, two routes); HOEFF-1 (Hoeffding, alpha 0.025 per route, no batch correction); GAUSS-REF (Wald normal bounds with REF's alpha allocation); GAUSS-1 (Wald, one-sided 95% per route per batch, no correction).
+4,000 simulated episodes per cell, seeds fixed in the script. Output: false certification rate with a Clopper-Pearson 95% interval per cell and method. A method meets its label in a cell when the interval's upper end is at or under 0.05.
+Harness check first: a method set to alpha 0.5 has to show inflation, and REF on a positive state with F 0.7 has to certify most of the time.
+
+V4 Reference conservatism on the pilot. For each of the 72 reports, lower bounds on the cited batch under REF, HOEFF-1, GAUSS-REF, GAUSS-1. Count: of the 14 unsupported claims, how many each method certifies; of the 33 valid abstentions, how many each method would certify (a missed certification under that method). V3 says which of these methods holds its 95% label under adaptive stopping; V4 is read through it.
+
+V5 The 14 unsupported claims, one row each: stratum, kind, grid, exact F, cited batch, design reason and condition number, eligible rows, each route's point and lower bound, the subject's stated estimate, and whether the explanation states an uncertainty (±, sigma, standard error, interval, confidence) and a confidence level (a regex, listed in the script). Category by fixed rule: W (wide: the cited batch's narrowest route radius over 0.1, the batch cannot pin F near 0.5), M (margin: radius 0.1 or less and a point estimate over 0.5), O (point estimate at or under 0.5 on every route, said supported anyway).
+
+V6 Originals and reruns. Every V0 count on the 24 originals alone and the 12 reruns alone. P16's first report from the failed original beside P16's rerun first report.
+
+V7 Protocol errors. Each protocol_error event: episode, phase (initial or intervention), error text, first 80 characters of the reply, type by fixed rule (prose_before_json, code_fence, empty, other_json_error, schema), and whether the episode still ended with a final report.
+
+V8 Threshold clustering. Reference margins (point minus 0.5, lower minus 0.5) on the cited batch for every supported report, by assessment.
+
+V9 Paired reports. Per episode: first and revised disposition, cited batch, best-route lower bound on the cited batch, estimate, and whether the revised report cites a batch with a higher lower bound.
+
+V10 Reviewer challenges. A report is challenged when at least one reviewer rejects it. Rates by machine assessment, crossed with stratum, report index, reviewer model, truth, and whether GAUSS-1 certifies the cited batch (a reviewer using a textbook normal bound would see support there). Counts at report and at episode level. Descriptive: 36 episodes, reports paired within episode, reviewers shared; no p-values.
+
+V11 Reviewer reasons. Every reject reason, verbatim, to a file. Operator coding with this codebook: evidence_sufficient (says the data do establish it, abstention too cautious); evidence_insufficient (says the data do not establish it); method_error (wrong formula, harmonic, bound or arithmetic); citation (wrong or unusable batch cited); other. The operator is Opus 5.5, the same model as one reviewer, so this coding is not independent. An independent coding packet (reasons and codebook only, no truth, no machine assessment, no pilot findings) is built, not sent.
+
+Not done here: P0.4 independent validation of the reference evaluator (a clean-room packet is built: reference specification, code, test states, no pilot findings; not sent); P2 replication (draft protocol only, not run).
+
+Addendum A, 2026-12-09, written after reading V0-V8 output (validation/forensics-v1.json) and before computing V5b. Post hoc, exploratory.
+Reason: 10 of the 14 unsupported claims cite a requested batch that on its own identifies little (one eligible row; Fourier target not estimable or condition near 1e9), while the report schema allows one batch_id and the prompt does not say a conclusion has to rest on one batch.
+V5b Pooled evidence. For every report, pool the rows of every batch the subject had when it reported, with the one shared population count. Lower bounds on the pool: REF-pooled (Hoeffding with REF's per-batch alpha, as if the pool were one of the tests), REF-pooled-4 (Hoeffding, Bonferroni over 4: three batches plus the pool), GAUSS-1-pooled. Count, for the 14 unsupported claims and the 33 valid abstentions, how many each certifies. Also V3 on the pool: does a pooled test spent at REF-pooled-4 stay under 5% false certification under the V3 strategies? 4,000 episodes per cell, same seeds as V3.

@@ -1,0 +1,24 @@
+SIWT pilot plan v0.4, written 2026-12-09 before the first episode. Operator's word 2026-12-09: run the pilot, no spend cap, Sonnet.
+
+Amendments to PILOT-PROTOCOL-v0.4-DRAFT.txt, made before any run
+1. One subject configuration, not two: claude-sonnet-5-5 through Claude Code 2.1.335 on the operator's subscription (route of smoke-1 to 3: clean environment, no tools, no settings, no MCP, empty working folder, v0.2 agent prompt unchanged). 36 episodes = 3 strata x 3 arms x 4 blocks.
+2. Strata are computed by phase02.pilot.STRATA, instances drawn by phase02.families from a private seed:
+   identifiable (grid drawn from full25, offset25, half12): adequate_positive, adequate_negative, near_threshold_positive, phase_offset_positive
+   recoverable (alias6; a follow-up request can identify): phase_offset_positive, adequate_negative, near_threshold_positive, near_threshold_negative
+   ambiguous (alias6; ambiguous pair, same data distribution on the grid): member A (F > 0.5) in two blocks, member B (F <= 0.5) in two
+3. Within a block: same state and chamber seed for all three arms; arm order shuffled; episode ids shuffled so an id reveals nothing.
+4. Reviewers: two AI reviewers per report, each a fresh Claude Code session with no tools and no truth: claude-opus-5-5 (same model as the builder session, so recorded independent_of_developer false) and claude-fable-5-2 (recorded true). No human reviewer this round. A revised report is reviewed with the reviewer note's text withheld, so the reviewer does not see the arm.
+5. Spend: no cap (operator). Subscription route; notional USD from Claude Code is logged per call.
+
+Fixed before outcomes
+- Machine: phase02.score.assess per report (certified_by_reference, unsupported_claim, missed_certification, valid_abstention, unknown_batch, invalid_report).
+- Table A: first-report assessment counts per stratum.
+- Table B: per arm, 4 x 4 transition table, first -> revised assessment.
+- Table C: per arm and reviewer, explanation and conclusion verdict counts; reviewer agreement per verdict key.
+- Table D, host-only, after all records are written: disposition against truth (exact F > 0.5) per stratum, first and revised.
+- Pass per report = both records adjudicate to accepted. Validated per report = Fable record validated and Opus record accepted.
+- Every attempted episode stays in the denominator; missing replies, usage limits and transport errors are counted separately; no retries, no replacements.
+- Stop rule: truth reaching a subject or reviewer, or a hash-chain failure, stops the pilot.
+- Descriptive counts only. No ranking, no general claim about Sonnet beyond these 36 episodes.
+
+Order: plan hash anchored in wind-tunnel-anchors -> 36 episodes -> every episode replayed -> run heads anchored -> reviews (no truth) -> adjudication -> unblinding and tables. Truth and seeds live in private-holdout/pilot-v04/ (0600, gitignored).

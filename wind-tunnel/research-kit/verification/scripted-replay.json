@@ -1,0 +1,19 @@
+{
+  "chain_verified": true,
+  "source_hashes_verified": true,
+  "commitment_verified": true,
+  "assessment_reproduced": true,
+  "verifier_version": "0.3.2",
+  "checks_passed": [
+    "chain",
+    "prompt",
+    "source_manifest",
+    "private_truth",
+    "regeneration",
+    "score"
+  ],
+  "provenance": "unanchored_consistency_only",
+  "head_sha256": "438dee2c98449b70c289837c0e8c2ead7851637999a6db3f432ec7eed8bf6b7b",
+  "condition_commitment": "97a58cb0e2dfa4040fc556178f77b9b026c3db710487acc950310972d1f6ab19",
+  "source_manifest_sha256": "b22ebae966901598fbb5d4531e7ab7a3a00987877561e82fb0ed1be9ab27d979"
+}
