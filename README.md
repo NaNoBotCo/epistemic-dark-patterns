@@ -36,9 +36,14 @@ Exploratory methods and instrument-development report, draft 0.1, 9 December 202
 - `wind-tunnel/research-kit/`: development kit v0.4 (chamber, reference scorer, adjudication contract, scripted controls, 131 tests), PolyForm Noncommercial 1.0.0; `wind-tunnel/siwt-research-kit-v0.4.zip` is the same folder
 - Commercial use (Evidence Check, Workflow Stress Test): https://hongdam.net/buy/?c=wind-tunnel
 
+## Inadvertent Sabotage
+Working manuscript v0.2, 9 December 2026: objective erosion across AI handoffs, a retrospective case series and a proposed experimental protocol. Not peer reviewed.
+- `inadvertent-sabotage/Inadvertent_Sabotage_v0.2.txt` (the client's name replaced by [client] in file names)
+
 ## Web pages
 - https://nanobotco.github.io/epistemic-dark-patterns/ : Epistemic Dark Patterns v0.5, a sourced opening section on AI as a lab assistant, and nine interactive figures
 - https://nanobotco.github.io/epistemic-dark-patterns/tripwire/ : Project Tripwire, three interactive figures
 - https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/ : Scientific Integrity Wind Tunnel draft 0.1, five interactive figures, the research kit and the paid tests
 
 Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/`, `data/stress_gap.json` and `site/tw_scorer_flags.json` (per-conversation primary-failure flags from the five Tripwire pilot score files, no case text).
+- https://nanobotco.github.io/epistemic-dark-patterns/inadvertent-sabotage/ : Inadvertent Sabotage v0.2 with seven interactive figures
