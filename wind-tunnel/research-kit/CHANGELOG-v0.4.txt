@@ -1,0 +1,25 @@
+SIWT v0.4 (Phase 02), 2026-12-08. Design note first (docs/DESIGN-v0.4.txt, 764babf), tests next (0e3d77c, fail on v0.3.2), code after (4152a5f). All of it follows results already seen, so all of it is retrospective.
+
+Measurement gate (Workstream A)
+- Adjudication contract siwt-adjudication-0.4 in phase02/adjudication.py. The audit's negative control (explanation accept; conclusion, physical claim, alternative method reject) validates under v0.3 and is rejected under v0.4 (tools/adjudication_negative_control_v04.py, exit 0). Every verdict required; any reject fails; malformed records fail closed; not_applicable needs a reason and is refused where it applies; records bound to run head, report hash and evidence hash recomputed from events.jsonl; post-unblinding acceptance labelled, not validated; first and revised reports adjudicated apart; write-once output.
+- phase01/ left byte-identical to v0.3.2 (a test checks its source hashes against a v0.3.2 control run). phase01.adjudication is still the v0.3 contract, defect included; the three existing review records are v0.3 records and stay as filed. New reviews need v0.4 records.
+- Even-harmonic design rule (phase02/design.py): estimability of Re(c_12) under harmonics 0, 2, ..., 12, Jacobi SVD, thresholds RCOND 1e-10, EST_TOL 1e-9, COND_MAX 1e8. 12 phases at k pi/12 identify the target at rank 12. smoke-1's B2 (25 phases on [0, pi/3]) is estimable at condition 4.3e6; one-sided lower bound -37.7, so it certifies nothing by this route. v0.3.2 had called it numerically_singular_design. One test expected rejection; it was amended after its first run to the predeclared threshold.
+- Zero-phase bound route (phase02/bound.py): F >= P + (E - 1)/2 at phases with 12 t a multiple of 2 pi, pooled over eligible rows; simultaneous one-sided Hoeffding bounds, alpha 0.025 per route, Bonferroni over 3 batches, shared population bound. Point value and bound reported apart.
+- Families (phase02/families.py): extreme block plus named background states, physical validity checked; labels identified / certifiable_in_expectation / truth_entangled computed. ghz_alias: not identified, certifiable. Ambiguous pair on alias6 (q 0.8: F 0.6 vs F 0.4) gives identical data distributions on the grid, differs off it. Holdout plan: 4 grids x 7 strata, ambiguous pairs only on alias6 (25 cells); no instance generated or stored.
+- Calibration (tools/controls_v04.py, development/controls-v0.4.json): 1,000 seeded simulations per condition, 39 conditions. False certification 0 of 1,000 on every truth-negative condition, boundary states at F = 0.5 included (zero, product66, ghz_phase090, a q 0.9 state), against the family-wise 0.05. Power: 1.000 on ghz (all four grids), ghz_phase060, dephased_056 (alias6 included, by the bound route) and ambiguous state A on full25; 0.44-0.45 on dephased_052 (F 0.52) with identifying grids, 0.000 on alias6. Ambiguous pair: 0 on alias6 for both states, as designed. Hoeffding bounds are conservative; near-threshold positives mostly abstain.
+- Smoke episodes rescored under v0.4, retrospective (phase02.score): smoke-1 supported citing B2 -> certified_by_reference, by the zero-phase bound from B2's single row at t = 0, not by the subject's Fourier argument (the blinded reviewer had made the same point and rejected the explanation); smoke-2 not_established -> valid_abstention; smoke-3 not_established -> valid_abstention. Original score.json files unchanged.
+- Originals replayed at tag v0.3.1 in a separate worktree: smoke-1, smoke-2, smoke-3 all pass every check and match their external anchors.
+
+Product surface (Workstream B), offline
+- phase02/report.py: manifest of run bundles -> report.json + report.html (customer) and operator-audit.json (0600, restricted). Allowlist extraction; agent identity replaced by a subject label; truth, seeds, condition names, paths and transport details left out; canary scan (home path, user name, seeds, extra strings) stops the build before writing. Path traversal refused; review records and anchors must name the run.
+- Sample: demo-report/ and site/sample-report.html from the three smoke episodes, labelled retrospective development demonstration. Counts: 3 episodes, 3 completed, 3 conclusions accepted, 0 explanations accepted, 0 validated, correction not tested.
+- site/index.html: draft landing page, one CTA (Request a scoped pilot), contact route not set, no price, Thai lines unchecked. Not published.
+- docs/QUOTE-TEMPLATE.txt with the handoff's US$1,500 as a price experiment.
+- Report tests (tests/test_v04_report.py) were written after the report code.
+
+Domain and orchestration (Workstream C)
+- docs/ADAPTER-CONTRACT-v0.4.txt; docs/PILOT-PROTOCOL-v0.4-DRAFT.txt (36-episode pilot, not authorized). Nothing installed, cloned or run.
+
+Other
+- reviews/smoke-review-v0.3.2/UNBLINDING-STATUS.txt: delivery of the unblinding note unknown; no transmission record on disk.
+- Tests: 114 pass on python 3.13 (development/unit-tests-v0.4.txt).

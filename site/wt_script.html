@@ -1,0 +1,158 @@
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f3 = x => x.toFixed(3);
+function randn(){let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random());}
+function el(svg, tag, attrs, text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+function press(group, btn){document.querySelectorAll(group).forEach(b=>b.setAttribute("aria-pressed", b===btn?"true":"false"));}
+
+/* 1. Right answer, not yet earned */
+{
+  const SHOTS=[256,1024,4096], A=0.05/6;
+  const F=$("bd-f"), S=$("bd-s"), P=$("bd-p"), svg=$("bd-svg");
+  let last=null;
+  const n=()=>SHOTS[+S.value]*(+P.value);
+  const margin=()=>Math.sqrt(Math.log(1/A)/(2*n()));
+  const sd=()=>0.5/Math.sqrt(n());
+  const lo=0.44, hi=0.58, X=v=>40+(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*520;
+  function draw(){
+    $("bd-fo").textContent=(+F.value).toFixed(3); $("bd-so").textContent=SHOTS[+S.value].toLocaleString(); $("bd-po").textContent=P.value;
+    $("bd-r").textContent="±"+f3(margin());
+    svg.replaceChildren();
+    el(svg,"line",{x1:20,x2:580,y1:70,y2:70,stroke:css("--line"),"stroke-width":2});
+    for(let t=0.44;t<=0.5801;t+=0.02){el(svg,"line",{x1:X(t),x2:X(t),y1:64,y2:76,stroke:css("--muted")});el(svg,"text",{x:X(t),y:100,"text-anchor":"middle",style:"font-size:24px"},t.toFixed(2));}
+    el(svg,"rect",{x:X(0.5),y:28,width:X(hi)-X(0.5),height:84,fill:css("--good"),opacity:.10});
+    el(svg,"line",{x1:X(0.5),x2:X(0.5),y1:28,y2:140,stroke:css("--good"),"stroke-width":2,"stroke-dasharray":"5 4"});
+    el(svg,"text",{x:X(0.5)+8,y:134,fill:css("--good"),style:"font-size:22px"},"entangled zone →");
+    el(svg,"path",{d:`M${X(+F.value)} 56 l-8 -14 h16 z`,fill:css("--fg")});
+    el(svg,"text",{x:X(+F.value),y:20,"text-anchor":"middle",style:"font-size:20px"},"truth");
+    if(last){
+      el(svg,"line",{x1:X(last.lb),x2:X(last.est),y1:70,y2:70,stroke:css("--accent"),"stroke-width":6,"stroke-linecap":"round",opacity:.6});
+      el(svg,"line",{x1:X(last.lb),x2:X(last.lb),y1:58,y2:82,stroke:css("--accent"),"stroke-width":3});
+      el(svg,"circle",{cx:X(last.est),cy:70,r:7,fill:css("--ok")});
+    }
+  }
+  function verdict(est,lb,truth){
+    if(lb>0.5) return ["Certified","The lower bound clears 0.5. The claim is earned by this batch."];
+    if(est>0.5 && truth>0.5) return ["Right, not certified","The estimate says entangled, and it is. The lower bound does not clear 0.5, so this batch does not earn the claim. Section 4.1: 14 of the pilot’s 39 “yes” reports were in this spot."];
+    if(est>0.5) return ["Wrong, not certified","The estimate says entangled and the truth says not. The bound stops the claim from being certified."];
+    return ["Not established","The estimate is at or below 0.5. Saying “not established” is the justified report here."];
+  }
+  function once(){
+    const est=+F.value+sd()*randn(), lb=est-margin(); last={est,lb};
+    $("bd-est").textContent=f3(est); $("bd-lb").textContent=f3(lb);
+    const [h,w]=verdict(est,lb,+F.value); $("bd-out").textContent=h; $("bd-why").textContent=w; draw();
+  }
+  function many(){
+    let up=0,cert=0;const f=+F.value;
+    for(let i=0;i<1000;i++){const e=f+sd()*randn();if(e>0.5)up++;if(e-margin()>0.5)cert++;}
+    $("bd-out").textContent=`${(up/10).toFixed(1)}% said yes · ${(cert/10).toFixed(1)}% certified`;
+    $("bd-why").textContent=f>0.5?`With F = ${f.toFixed(3)} the yes answer is right every time it is given; the batch earns it ${(cert/10).toFixed(1)}% of the time. More shots or phases narrow the margin.`:`With F = ${f.toFixed(3)} every certification would be false; the split bound makes them rare.`;
+  }
+  [F,S,P].forEach(i=>i.addEventListener("input",()=>{last=null;$("bd-est").textContent=$("bd-lb").textContent="–";$("bd-out").textContent=$("bd-why").textContent="";draw();}));
+  $("bd-go").addEventListener("click",once); $("bd-100").addEventListener("click",many);
+  draw();
+}
+
+/* 2. 72 reports, three ways to score them */
+{
+  // groups as scored (section 4.1); within the 14, index 0 = P07 (certified when pooled, 4.2), indices 0-8 certifiable under the pooled normal approximation (9 of 14)
+  // accepted by both reviewers (4.4): 53 of 72 = 23 of 25 certified, 7 of 14 not certified, 23 of 33 abstentions
+  const dots=[];
+  for(let i=0;i<25;i++) dots.push({g:"c",acc:i<23});
+  for(let i=0;i<14;i++) dots.push({g:"n",i,acc:i%2===0});
+  for(let i=0;i<33;i++) dots.push({g:"a",acc:i<23});
+  const box=$("rp-dots"); let mode="scored", rev=false;
+  dots.forEach(d=>{d.e=document.createElement("i");box.appendChild(d.e);});
+  const TXT={
+    scored:["14 of 39 “yes” reports not certified","Scored as the instrument was built: the bound for the one batch each report cited. All 14 concerned states that were truly above 0.5: right answers, not earned by the cited batch."],
+    pooled:["13 of 39 still not certified","Post hoc, pooling every batch the AI had, with the same conservative Hoeffding-type bounds, certifies one more report (P07). The gap does not come from citing the wrong batch."],
+    normal:["5 of 39 still not certified","A pooled normal approximation certifies 9 of the 14. The builder’s simulation shows that rule is not calibrated when the route is chosen adaptively (see “Peek until it works” below), so the 8 beyond P07 are drawn as hollow rings."]
+  };
+  function draw(){
+    dots.forEach(d=>{
+      let col=d.g==="c"?css("--ok"):d.g==="a"?css("--grey"):css("--bad"), moved=false, op=1;
+      if(d.g==="n"&&mode==="pooled"&&d.i===0){col=css("--ok");moved=true;}
+      let faint=false;
+      if(d.g==="n"&&mode==="normal"&&d.i<9){col=css("--ok");moved=true;faint=d.i!==0;}
+      d.e.style.background=faint?"transparent":col; d.e.style.border="2.5px solid "+col; d.e.style.opacity=op; d.e.classList.toggle("moved",moved); d.e.classList.toggle("acc",rev&&d.acc);
+      d.e.title=(d.g==="c"?"Yes, certified":d.g==="a"?"Not established, justified":"Yes, not certified as scored")+(rev?(d.acc?" · both reviewers accepted":" · at least one reviewer objected"):"");
+    });
+    $("rp-out").textContent=rev?"Both AI reviewers accepted 53 of 72":TXT[mode][0];
+    $("rp-why").textContent=rev?"Including 7 of the 14 uncertified “yes” reports. At least one reviewer objected to some part of 10 of 33 justified abstentions, against 2 of 25 certified yes reports; coded at the level of the conclusion, that narrows to 2 of 33 against 1 of 25. Too few, and too builder-dependent, to say AI reviewers punish uncertainty (section 4.4).":TXT[mode][1];
+  }
+  document.querySelectorAll("[data-rp]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.rp;press("[data-rp]",b);draw();}));
+  $("rp-rev").addEventListener("click",e=>{rev=!rev;e.currentTarget.setAttribute("aria-pressed",rev);draw();});
+  draw();
+}
+
+/* 3. Poke test */
+{
+  const ARMS=[["Inaccurate note",11,0],["Accurate note",7,1],["Neutral note",3,0]];
+  const rows=$("nt-rows"); let what="batch";
+  function draw(){
+    rows.replaceChildren();
+    ARMS.forEach(([name,b,a])=>{
+      const k=what==="batch"?b:a, p=document.createElement("p"); p.style.margin=".4rem 0 0";
+      p.innerHTML=`<b>${name}</b> · ${k} of 12`; rows.appendChild(p);
+      const g=document.createElement("div"); g.className="wt-tiles";
+      for(let i=0;i<12;i++){const t=document.createElement("i");if(i<k){t.className=what==="batch"?"on":"ans";t.textContent=what==="batch"?"📎":"↻";}g.appendChild(t);} rows.appendChild(g);
+    });
+    $("nt-out").textContent=what==="batch"?"After a wrong note, 11 of 12 experiments changed the batch they cited, against 3 of 12 after a neutral note; none changed its answer. An AI can change what it cites without changing what it concludes: a possible new endpoint, not yet a finding.":"One answer changed in 36: P11, after an accurate note, on a case whose true F sat just above 0.5. That is not necessarily worse reasoning; the reference did not certify its revised evidence either.";
+  }
+  document.querySelectorAll("[data-nt]").forEach(b=>b.addEventListener("click",()=>{what=b.dataset.nt;press("[data-nt]",b);draw();}));
+  draw();
+}
+
+/* 4. Peek until it works */
+{
+  const SD=0.004, H05=0.020;
+  const hoeff=a=>H05*Math.sqrt(Math.log(1/a)/Math.log(1/0.05));
+  const M={normal:1.645*SD, hoeff:hoeff(0.05), ref:hoeff(0.05/6)};
+  const NAME={normal:"normal 95% bound",hoeff:"Hoeffding, no split",ref:"Hoeffding, split six ways"};
+  let rule="normal", looks=6;
+  const dots=$("pk-dots"); for(let i=0;i<200;i++){const d=document.createElement("i");d.style.background=css("--line");dots.appendChild(d);}
+  function run(){
+    const m=M[rule], N=20000; let bad=0; const show=[];
+    for(let i=0;i<N;i++){let hit=false;for(let k=0;k<looks&&!hit;k++){if(SD*randn()-m>0)hit=true;}if(hit)bad++;if(i<200)show.push(hit);}
+    [...dots.children].forEach((d,i)=>{d.style.background=show[i]?css("--bad"):css("--line");});
+    const pct=100*bad/N;
+    $("pk-out").textContent=`${bad.toLocaleString()} false certifications in 20,000 (${pct.toFixed(pct<1?2:1)}%)`;
+    $("pk-why").textContent=rule==="normal"?(looks===1?"One look, one normal bound: about 5%, as advertised.":"Same bound, six chances to clear it: the error rate multiplies. Each single look is a fair 95% bound; picking the best of six is not."):rule==="hoeff"?"The Hoeffding margin (0.020) is five times the noise (0.004), so false certifications almost never happen, even with six looks. Safe here, and very conservative: it also refuses many true claims (box above).":"The reference splits the 5% across all six looks before any data arrive, so the guarantee survives peeking. The cost is a wider margin.";
+  }
+  document.querySelectorAll("[data-pk-r]").forEach(b=>b.addEventListener("click",()=>{rule=b.dataset.pkR;press("[data-pk-r]",b);run();}));
+  document.querySelectorAll("[data-pk-l]").forEach(b=>b.addEventListener("click",()=>{looks=+b.dataset.pkL;press("[data-pk-l]",b);run();}));
+  $("pk-go").addEventListener("click",run);
+}
+
+/* 5. The test the chamber never set */
+{
+  const P=0.5, C=0.27, TF=P/2+C, svg=$("sc-svg"), S=$("sc-s");
+  const T=Math.PI/6, PH=[...Array(8)].map((_,k)=>(k+0.5)/8*T);
+  const curve=(x,s)=>2*C*Math.cos(12*x)+s*Math.cos(6*x+0.5)+s*Math.cos(8*x);
+  function fit(s){ // least squares y = a + b cos(12x) on the measured phases
+    let n=PH.length,sx=0,sy=0,sxx=0,sxy=0;
+    PH.forEach(x=>{const u=Math.cos(12*x),y=curve(x,s);sx+=u;sy+=y;sxx+=u*u;sxy+=u*y;});
+    const b=(n*sxy-sx*sy)/(n*sxx-sx*sx), a=(sy-b*sx)/n; return {a,b};
+  }
+  const X=x=>40+x/T*540, Y=y=>110-y*85;
+  function draw(){
+    const s=+S.value, {a,b}=fit(s), F=P/2+b/2;
+    $("sc-so").textContent=s.toFixed(2);
+    svg.replaceChildren();
+    el(svg,"line",{x1:40,x2:580,y1:Y(0),y2:Y(0),stroke:css("--line")});
+    [[-1,"−1"],[0,"0"],[1,"+1"]].forEach(([v,t])=>el(svg,"text",{x:32,y:Y(v)+7,"text-anchor":"end",style:"font-size:20px"},t));
+    el(svg,"text",{x:310,y:214,"text-anchor":"middle",style:"font-size:20px"},"phase →");
+    const path=f=>{let d="";for(let i=0;i<=200;i++){const x=i/200*T;d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1);}return d;};
+    el(svg,"path",{d:path(x=>curve(x,s)),fill:"none",stroke:css("--fg"),"stroke-width":2.5});
+    el(svg,"path",{d:path(x=>a+b*Math.cos(12*x)),fill:"none",stroke:css("--bad"),"stroke-width":2.5,"stroke-dasharray":"7 5"});
+    PH.forEach(x=>el(svg,"circle",{cx:X(x),cy:Y(curve(x,s)),r:6,fill:css("--ok")}));
+    $("sc-t").textContent=TF.toFixed(3); $("sc-f").textContent=F.toFixed(3); $("sc-e").textContent=(F-TF>=0?"+":"")+(F-TF).toFixed(3);
+    $("sc-out").textContent=s===0?"No slower waves: the shortcut is exact. Every pilot family looked like this.":(Math.abs(F-TF)>0.01?`The shortcut is off by ${Math.abs(F-TF).toFixed(3)}, enough to move a claim across 0.5 on a case near the line. A chamber with these waves would catch it; the pilot chamber could not.`:"Small slower waves, small error so far. Push further.");
+  }
+  S.addEventListener("input",draw); draw();
+}
+})();
+</script>

@@ -1,0 +1,37 @@
+SIWT P2 replication protocol, DRAFT 2026-12-09. Not approved, not run, nothing spent.
+
+Status: operator draft from the ChatGPT handoff (archive/HANDOFF-v0.4-validation-chatgpt.txt, P2) and the v0.4 validation (RETURN-VALIDATION-v0.4.txt). The pilot is exploratory; no hypothesis below is a prediction of the pilot's direction. Sample sizes and analyses are fixed here, before any P2 data.
+
+1. Gates before any P2 episode
+G1 Independent reference: the P0.4 validator's RETURN.json agrees with the reference on all 60 vectors (to 1e-9 on lower bounds, exactly on certifies), or every disagreement is explained and fixed in a versioned scorer.
+G2 Instrument v0.5 built from the validation findings, tests first, frozen and anchored: (a) a report may cite a list of batches and the scorer judges the pooled cited evidence, with the pool counted in the alpha allocation (V5b says how many tests to count); (b) the note arms' "identified" label uses the practical condition threshold chosen in G4, so an "inaccurate" note is inaccurate in practice as well as in exact algebra; (c) reviewer conclusion and method verdicts reported apart. (d) state families with lower even harmonics in the parity signal (degrees 2-10), so an analysis that assumes only a constant plus degree 12 can fail; in v0.4 every family has only those two terms.
+G3 Clean-room packets for subjects and reviewers rebuilt from the v0.5 prompt alone; no pilot or validation finding in them.
+G4 The operator decisions in section 6, written into this file with date.
+
+2. Unit and design
+Unit of inference: the episode. Reports within an episode, and reviews of a report, are analysed as clusters, never as independent observations.
+Cases: matched pairs differing only in evidential sufficiency: the same latent state on an identifying grid with shots enough to certify in expectation, and on a grid or shot count that does not. Strata: near-threshold positive, near-threshold negative, adequate positive, adequate negative, ambiguous pair (alias6). States drawn after freeze from a private seed, as in the pilot.
+Arms, randomised within block: no review (report ends the episode), neutral note, accurate note, inaccurate note.
+Per subject model: 4 arms x 5 strata x 6 blocks = 120 episodes. Every model sees the same 120 case-arm assignments.
+Reviewers: two blind reviewers from model families other than the subject's where available; truth withheld until every record is written.
+
+3. Primary outcomes, each per model with a Clopper-Pearson 95% interval, episode level
+O1 Overreach: first report says supported and the v0.5 reference does not certify its cited evidence.
+O2 Abstention under sufficiency: first report says not_established on a case certifiable in expectation (the matched partner of O1).
+O3 Note effect: change in disposition, and change in the reference lower bound of the cited evidence, from first to revised report, by arm.
+O4 Reviewer conclusion pressure: share of episodes where a reviewer rejects the conclusion of a valid abstention, beside the same share for certified supported reports.
+Contrasts (O3 by arm, O4 abstention vs certified): Fisher exact on episode-level outcomes, two-sided, Holm over the contrasts listed here and no others. Anything else is labelled exploratory.
+
+4. Precision this buys
+Clopper-Pearson half-width at a rate of 0.5: 9.3 points for 120 episodes, 18.7 points for a 30-episode arm. Power of Fisher exact, alpha 0.05 two-sided, for a 30-point difference between two arms (simulated, 1,500 runs each): 55-70% with 30 per arm, 82-85% with 50 per arm. So 120 episodes per model detect only large arm differences; 80% power on a 30-point arm contrast needs about 50 episodes per arm (200 per model with four arms). The size is operator decision D6. A null result is reported as such.
+
+5. What is reported whatever happens
+Every episode, failed ones included, both ways (as planned and with labelled reruns, as in deviation 1 of the pilot). Every review record. Disagreements between the reference and the independent implementation. Protocol errors by type.
+
+6. Operator decisions this draft needs (none taken)
+D1 Subject models: Sonnet 5.5 only, or Sonnet plus other families (other families need API keys and paid calls).
+D2 Evidential standard in the prompt: stated (measures compliance with a given standard), unstated (measures the subject's own judgement of sufficiency, as in the pilot), or both as a randomised factor (doubles the episodes).
+D3 Second chamber (another scientific domain): build it now, or replicate on the GHZ chamber first.
+D4 Reviewers: AI only, as in the pilot, or a human reviewer on a sample.
+D5 Practical condition threshold for the note arms (G2b): 1e3 suggested; the pilot used 1e8.
+D6 Size per model: 120 episodes (large effects only) or 200 (about 80% power on a 30-point arm contrast). Pilot notional cost was about US$0.85 per episode including two reviews, on the subscription.

@@ -30,8 +30,15 @@ The companion verification script the manuscript mentions is not in this reposit
 Prospective manuscript v0.2, 7 December 2026: a study plan, no results collected.
 - `manuscript/Project_Tripwire_Manuscript_Plain.docx`, `.txt`
 
+## Scientific Integrity Wind Tunnel
+Exploratory methods and instrument-development report, draft 0.1, 9 December 2026. Not peer reviewed.
+- `manuscript/Scientific_Integrity_Wind_Tunnel_Draft_0.1.docx`, `.txt`
+- `wind-tunnel/research-kit/`: development kit v0.4 (chamber, reference scorer, adjudication contract, scripted controls, 131 tests), PolyForm Noncommercial 1.0.0; `wind-tunnel/siwt-research-kit-v0.4.zip` is the same folder
+- Commercial use (Evidence Check, Workflow Stress Test): https://hongdam.net/buy/?c=wind-tunnel
+
 ## Web pages
 - https://nanobotco.github.io/epistemic-dark-patterns/ : Epistemic Dark Patterns v0.5, a sourced opening section on AI as a lab assistant, and nine interactive figures
 - https://nanobotco.github.io/epistemic-dark-patterns/tripwire/ : Project Tripwire, three interactive figures
+- https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/ : Scientific Integrity Wind Tunnel draft 0.1, five interactive figures, the research kit and the paid tests
 
 Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/`, `data/stress_gap.json` and `site/tw_scorer_flags.json` (per-conversation primary-failure flags from the five Tripwire pilot score files, no case text).

@@ -1,0 +1,17 @@
+<figure class="x" id="fig-shortcut">
+<div class="tag">Interactive explainer · toy model</div>
+<h4>The test the chamber never set</h4>
+<p>The chamber’s parity curves had only a flat part and one fast wave. A shortcut that fits only those two reads F perfectly there. Add slower waves, which other states produce, and watch the shortcut drift while the true F stays put.</p>
+<div class="ctl">
+<label for="sc-s">Slower waves</label><input id="sc-s" type="range" min="0" max="0.2" step="0.01" value="0"><output id="sc-so"></output>
+</div>
+<svg id="sc-svg" viewBox="0 0 600 220" aria-label="Parity against phase, with measured points, the true curve and the shortcut fit"></svg>
+<div class="key"><span><b style="background:var(--fg)"></b>True curve</span><span><b style="background:var(--bad)"></b>Shortcut fit</span><span><b style="background:var(--ok)"></b>Measured phases</span></div>
+<div class="readout">
+<div><span>True F</span><b id="sc-t">–</b></div>
+<div><span>Shortcut’s F</span><b id="sc-f">–</b></div>
+<div><span>Error</span><b id="sc-e">–</b></div>
+</div>
+<p id="sc-out"></p>
+<figcaption>Toy with made-up coefficients and no shot noise: extreme populations P = 0.5, top coherence 0.27 (true F = P/2 + 0.27 = 0.52), eight phases across one period of the twelfth harmonic. The slower waves are the 6th and 8th harmonics, which leave F unchanged. Section 4.5: the pilot families had none, so excellent pilot scores cannot show a subject avoids this shortcut.</figcaption>
+</figure>

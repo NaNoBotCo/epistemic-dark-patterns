@@ -1,0 +1,34 @@
+<h2 id="use">Use the wind tunnel</h2>
+<p>Three ways in. The chamber, the reference scorer and the review contract are the same in all three; the paid ones buy our time, a private run and a written report.</p>
+<div class="wt-kit free" id="research-kit">
+<span class="tag">Free · non-commercial</span>
+<h3>Research kit v0.4</h3>
+<p class="price">US$0</p>
+<p>The development kit behind this paper: the simulated 12-qubit chamber, the v0.4 reference scorer, the v0.4 adjudication contract for reviewers, scripted control runs, the negative control that caught the v0.3 contract’s defect, and 131 tests. Python 3.13, standard library only. The tests run offline, with no model calls.</p>
+<pre>cd research-kit
+python3 -m unittest discover -s tests
+python3 -m tools.adjudication_negative_control_v04
+python3 -m phase01.runner --mode scripted --case alias --arm random --out RUN
+python3 -m phase01.replay RUN</pre>
+<p><a href="siwt-research-kit-v0.4.zip">Download the kit (.zip, 135 KB)</a> · <a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/wind-tunnel/research-kit">Browse it on GitHub</a> · <a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/blob/main/wind-tunnel/research-kit/LICENSE.md">Licence: PolyForm Noncommercial 1.0.0</a></p>
+<p class="not">For students, researchers, charities, public bodies and backyard scientists. A development snapshot, not a validated benchmark: private pilot seeds, transcripts and reserved test cases are not in it. Start with START-HERE.md.</p>
+</div>
+<div class="wt-kit paid" id="evidence-check">
+<span class="tag">Paid · one claim</span>
+<h3>Evidence Check</h3>
+<p class="price">US$99 <small>paid in full when you order</small></p>
+<p>Send one numerical claim and the files behind it: a figure in a draft paper, a number in a grant report, a result an AI assistant produced for you. We trace each number to its file, redo the arithmetic that can be redone, and send back a short report in three lists: matches, does not match, could not check.</p>
+<ul><li>One claim, one set of files (CSV, spreadsheet, notebook or script output)</li><li>Report as a web page and JSON, with each check named</li><li>Five working days</li></ul>
+<p class="not">Not a judgment on whether the science is right, and not a certificate.</p>
+<p class="wt-go"><a class="solid" href="https://hongdam.net/buy/?c=wind-tunnel">Buy on hongdam.net</a><a href="https://hongdam.net/ask/?about=wind-tunnel">Questions</a></p>
+</div>
+<div class="wt-kit paid" id="stress-test">
+<span class="tag">Paid · one AI research setup</span>
+<h3>Workflow Stress Test</h3>
+<p class="price">US$1,499 <small>half when you order, half on delivery; model fees extra, capped in writing before any run</small></p>
+<p>For teams about to change a model, a prompt, a scorer or an approval step. We run your setup (the model, its tools and its instructions) through 24 wind-tunnel cases agreed with you before the run, then report where its conclusions were right, earned and steady under review.</p>
+<ul><li>Signed run manifest and every raw log</li><li>Report: agreement with truth, evidence support, response to accurate and inaccurate review notes, scorer discrepancies</li><li>One-hour call on fixes</li></ul>
+<p class="not">Not a ranking of models, not a pass mark, and not evidence about scientific fields outside the chamber.</p>
+<p class="wt-go"><a class="solid" href="https://hongdam.net/buy/?c=wind-tunnel">Buy on hongdam.net</a><a href="https://hongdam.net/ask/?about=wind-tunnel">Questions</a></p>
+</div>
+<p class="wt-fine">Paid tests are sold and delivered by Hongdam, Chiang Rai. Prices follow demand and can move; the shop shows today’s. A paid result uses the same reference and contract as the free kit.</p>

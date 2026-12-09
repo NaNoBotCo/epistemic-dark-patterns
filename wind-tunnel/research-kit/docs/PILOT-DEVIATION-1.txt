@@ -1,0 +1,5 @@
+Pilot v0.4, deviation 1, written 2026-12-09 before the reruns and before any outcome was read.
+
+What happened: from P16 to P27 (12 episodes, ids shuffled so unrelated to stratum or arm) Claude Code returned "Can't reach the API server (ENOTFOUND)": the Mac lost DNS. 11 of the 12 got no subject reply at all; P16 lost its connection after its first report. The plan said no retries.
+
+Change: the 12 planned episodes run once more, same plan entries, fresh sessions, into live/pilot-v04-rerun/. Originals stay in live/pilot-v04/ untouched. Results are reported both ways: as planned (36 attempted, 12 transport failures) and with the 12 reruns in their place, labelled. No other episode is rerun. A rerun that fails again stays failed.

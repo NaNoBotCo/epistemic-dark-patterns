@@ -1,6 +1,6 @@
-"""Builds the two pages from the manuscripts (Epistemic Dark Patterns v0.5, Project Tripwire v0.2) (pandoc from the .docx, text unchanged) and the interactive figures.
+"""Builds the three pages from the manuscripts (Epistemic Dark Patterns v0.5, Project Tripwire v0.2, Scientific Integrity Wind Tunnel draft 0.1) (pandoc from the .docx, text unchanged) and the interactive figures.
 
-    python3 site/build.py        # writes index.html and tripwire/index.html; needs pandoc
+    python3 site/build.py        # writes index.html, tripwire/index.html and wind-tunnel/index.html; needs pandoc
 """
 import json
 import pathlib
@@ -31,7 +31,7 @@ def insert(body, before):
 
 
 def nav(current, prefix):
-    pages = [("Epistemic Dark Patterns", ""), ("Project Tripwire", "tripwire/")]
+    pages = [("Epistemic Dark Patterns", ""), ("Project Tripwire", "tripwire/"), ("Wind Tunnel", "wind-tunnel/")]
     return '<nav class="site">' + "".join(
         f'<a href="{(prefix + href) or "./"}"{" aria-current=page" if name == current else ""}>{name}</a>' for name, href in pages) + "</nav>"
 
@@ -65,4 +65,13 @@ body = insert(manuscript(root / "manuscript" / "Project_Tripwire_Manuscript_Plai
 })
 (root / "tripwire").mkdir(exist_ok=True)
 (root / "tripwire" / "index.html").write_text(page(part("tw_meta.html"), part("tw_header.html"), part("tw_footer.html"), body, part("tw_script.html"), "Project Tripwire", "../"))
-print("built index.html, tripwire/index.html")
+# Scientific Integrity Wind Tunnel (the "Use the wind tunnel" section follows the manuscript)
+body = insert(manuscript(root / "manuscript" / "Scientific_Integrity_Wind_Tunnel_Draft_0.1.docx", start="abstract"), {
+    "pilot": "wt_fig_bound.html",
+    "response-to-reviewer-notes": "wt_fig_reports.html",
+    "semantic-evaluation": "wt_fig_notes.html",
+    "proposed-measurement-framework": ["wt_fig_peek.html", "wt_fig_shortcut.html"],
+}) + part("wt_shop.html")
+(root / "wind-tunnel").mkdir(exist_ok=True)
+(root / "wind-tunnel" / "index.html").write_text(page(part("wt_meta.html"), part("wt_header.html"), part("wt_footer.html"), body, part("wt_script.html"), "Wind Tunnel", "../"))
+print("built index.html, tripwire/index.html, wind-tunnel/index.html")

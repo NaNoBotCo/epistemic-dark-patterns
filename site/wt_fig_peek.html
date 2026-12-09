@@ -1,0 +1,17 @@
+<figure class="x" id="fig-peek">
+<div class="tag">Interactive explainer · runs in your browser</div>
+<h4>Peek until it works</h4>
+<p>Here the truth sits exactly at F = 0.5, so every certification is false. Pick a bounding rule and how many looks the AI gets (two routes × three batches, stopping at the first that clears 0.5). Then run 20,000 simulated experiments.</p>
+<p><b>Rule</b><br><button type="button" data-pk-r="normal" aria-pressed="true">Normal 95% bound</button><button type="button" data-pk-r="hoeff" aria-pressed="false">Hoeffding, no split</button><button type="button" data-pk-r="ref" aria-pressed="false">Hoeffding, 5% split six ways (reference)</button></p>
+<p><b>Looks</b><br><button type="button" data-pk-l="1" aria-pressed="false">One look</button><button type="button" data-pk-l="6" aria-pressed="true">Up to six looks</button></p>
+<p><button type="button" id="pk-go">Run 20,000</button></p>
+<div class="dots" id="pk-dots" aria-hidden="true"></div>
+<p id="pk-out" class="big"></p>
+<p id="pk-why"></p>
+<table><thead><tr><th>Builder’s simulation (section 4.5)</th><th>False certifications</th></tr></thead><tbody>
+<tr><td>v0.4 reference, 120,000 episodes at the threshold</td><td>1</td></tr>
+<tr><td>Hoeffding without the split</td><td>3</td></tr>
+<tr><td>One-sided normal rule, worst of 30 cells</td><td>23.8% in one cell</td></tr>
+</tbody></table>
+<figcaption>Toy: each look is independent noise with spread 0.004 and a Hoeffding margin of 0.020 at 5%, close to the chamber calibration in the kit’s DESIGN-v0.3.txt (spread 0.001–0.0045, margin 0.020). Real looks are correlated, so the toy overstates the normal rule’s inflation a little. The table is the builder’s own simulation, not independent validation.</figcaption>
+</figure>

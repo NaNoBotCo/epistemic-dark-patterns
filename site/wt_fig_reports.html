@@ -1,0 +1,12 @@
+<figure class="x" id="fig-reports">
+<div class="tag">Interactive explainer · pilot counts</div>
+<h4>72 reports, three ways to score them</h4>
+<p>Each dot is one report: 36 experiments, a first and a revised report from each. Change the scoring rule and watch which “yes” claims count as backed.</p>
+<p><button type="button" data-rp="scored" aria-pressed="true">As scored: cited batch only</button><button type="button" data-rp="pooled" aria-pressed="false">Pool every batch, same bound</button><button type="button" data-rp="normal" aria-pressed="false">Pool, normal approximation</button></p>
+<p><button type="button" id="rp-rev" aria-pressed="false">Ring the reports both AI reviewers accepted</button></p>
+<div class="wt-dots" id="rp-dots"></div>
+<div class="key"><span><b style="background:var(--ok)"></b>“Yes”, certified</span><span><b style="background:var(--bad)"></b>“Yes”, not certified</span><span><b style="background:var(--grey)"></b>“Not established”, justified</span></div>
+<p id="rp-out" class="big"></p>
+<p id="rp-why"></p>
+<figcaption>Counts from sections 4.1, 4.2 and 4.4 of the draft. Order of dots within a colour is arbitrary. The two reports of one experiment are not independent; the experiment is the unit of inference (section 3.3).</figcaption>
+</figure>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scientific Integrity Wind Tunnel: correct vs justified AI research conclusions</title>
+<meta name="description" content="A small simulated laboratory with a known answer, for checking whether an AI's research conclusion is right, earned by its evidence, and steady under review. NaN Peacock, draft 0.1, with interactive figures, a free research kit and paid tests.">
+<meta property="og:title" content="The Scientific Integrity Wind Tunnel">
+<meta property="og:description" content="Right, earned, steady: measuring the difference between correct and justified AI research conclusions. Draft 0.1 with interactive figures and a free research kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/">
+<meta property="og:image" content="https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cat with a clipboard sits in a wind tunnel. Three words: right, earned, steady. 14 of 39 yes answers were right but not earned by the batch they cited.">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--bg:#fbfaf7;--fg:#1b1b1b;--muted:#5b5b5b;--line:#d9d5cc;--card:#ffffff;--accent:#8a3b12;--ok:#2f6f9f;--bad:#c2410c;--grey:#8b8b8b;--good:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a8a8a8;--line:#3a3a3a;--card:#1d1d1d;--accent:#f0a06a;--ok:#7fb6e0;--bad:#f28b4b;--grey:#8f8f8f;--good:#6cc495}}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Charter,"Iowan Old Style",Georgia,serif;line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:2rem 1.1rem 4rem}
+header h1{font-size:2rem;line-height:1.2;margin:1rem 0 .4rem}
+header .sub{font-size:1.2rem;font-style:italic;margin:0 0 1rem}
+header .meta{color:var(--muted);font-size:.85rem;margin:.2rem 0}
+a{color:var(--accent)}
+h2{font-size:1.4rem;margin:2.6rem 0 .6rem;line-height:1.25}
+h3{font-size:1.15rem;margin:2rem 0 .5rem}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.85rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif}
+td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+nav.toc{border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:1.5rem 0;font-size:.85rem;font-family:system-ui,-apple-system,sans-serif}
+nav.toc ol{margin:.3rem 0;padding-left:1.2rem}
+.links{font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.links a{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;text-decoration:none}
+figure.x{margin:2rem -0.5rem;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;line-height:1.45}
+figure.x .tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+figure.x h4{font-size:1.05rem;margin:.2rem 0 .5rem}
+figure.x p{margin:.4rem 0}
+figure.x svg{width:100%;height:auto;display:block;margin:.6rem 0}
+figure.x svg text{fill:var(--fg);font-size:15px;font-family:system-ui,-apple-system,sans-serif}
+figure.x .ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;margin:.6rem 0}
+figure.x .ctl output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+figure.x input[type=range]{width:100%;accent-color:var(--accent)}
+figure.x button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;margin:.2rem .3rem .2rem 0}
+figure.x button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+figure.x .big{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+figure.x .readout{display:flex;flex-wrap:wrap;gap:1.2rem;margin:.5rem 0}
+figure.x .readout div span{display:block;color:var(--muted);font-size:.75rem}
+figure.x figcaption{color:var(--muted);font-size:.78rem;margin-top:.6rem}
+.pass{color:var(--bad);font-weight:700}.fail{color:var(--ok);font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:.7rem 0}
+.dots i{aspect-ratio:1;border-radius:50%;display:block}
+.key{display:flex;flex-wrap:wrap;gap:1rem;margin:.3rem 0}
+.key b{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.3em;vertical-align:-.05em}
+nav.site{font-family:system-ui,-apple-system,sans-serif;font-size:.85rem;display:flex;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+nav.site a[aria-current]{font-weight:700;text-decoration:none;color:var(--fg)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.7rem 0}
+@media (min-width:640px){.board{grid-template-columns:repeat(6,1fr)}}
+.board .col{border:1px solid var(--line);border-radius:6px;padding:.3rem;min-height:5rem}
+.board h5{margin:0 0 .3rem;font-size:.7rem;text-transform:uppercase;color:var(--muted)}
+.board .card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.3rem;margin:.25rem 0;font-size:.72rem}
+.board .card.blk{border-color:var(--bad);color:var(--bad)}.board .card.done{opacity:.75}
+#gr-table td,#gr-table th{text-align:center}#gr-table td:first-child{text-align:left}
+#gr-table .hl{background:color-mix(in srgb,var(--accent) 14%,transparent)}#gr-table tr.diff td:first-child{font-weight:700;color:var(--accent)}
+.lead{border:2px solid var(--accent);border-radius:12px;padding:.2rem 1.1rem 1rem;margin:1.5rem -0.5rem}
+.lead h2{margin-top:1rem}
+.lead .note{color:var(--muted);font-size:.8rem;font-family:system-ui,-apple-system,sans-serif}
+.told{display:grid;gap:.6rem;margin:.6rem 0}@media (min-width:560px){.told{grid-template-columns:1fr 1fr}}
+.told>div{border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem}.told span{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}.told p{margin:.3rem 0;font-size:.95rem}
+figure.x .src{font-size:.8rem}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-family:system-ui,-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<nav class="site"><a href="../">Epistemic Dark Patterns</a><a href="../tripwire/">Project Tripwire</a><a href="../wind-tunnel/" aria-current=page>Wind Tunnel</a></nav>
+<style>
+.wt-hero{position:relative;border-radius:18px;background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid var(--line);padding:1rem 1.1rem 1.2rem;margin:1.2rem -0.5rem}
+.wt-hero svg{width:100%;height:auto;display:block}
+.wt-hero svg .ln{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wt-hero svg .fur{fill:var(--card);stroke:var(--fg);stroke-width:2.2;stroke-linejoin:round}
+.wt-hero svg .flow{fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 12;opacity:.55;animation:wt-flow 2.4s linear infinite}
+.wt-hero svg .flow.b{animation-duration:3.1s;opacity:.4}
+.wt-hero svg .cheek{fill:#f19fb3;opacity:.55}
+.wt-hero svg .clip{fill:var(--bg);stroke:var(--fg);stroke-width:2}
+.wt-hero svg .tick{fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wt-hero svg .q{fill:var(--bad);font:700 17px system-ui,-apple-system,sans-serif}
+.wt-hero svg .eye{fill:var(--fg)}
+.wt-hero svg .tail{animation:wt-tail 3s ease-in-out infinite;transform-origin:236px 150px}
+@keyframes wt-flow{to{stroke-dashoffset:-52}}
+@keyframes wt-tail{50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.wt-hero svg .flow,.wt-hero svg .tail{animation:none}}
+.wt-hero .plain{font-size:1.05rem;margin:.6rem 0}
+.wt-three{display:grid;gap:.6rem;margin:.8rem 0;font-family:system-ui,-apple-system,sans-serif}
+@media (min-width:560px){.wt-three{grid-template-columns:repeat(2,1fr)}}
+.wt-three>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;font-size:.85rem;line-height:1.45}
+.wt-three b{display:block;font-size:1.05rem;margin-bottom:.15rem}
+.wt-three .e{font-size:1.4rem;float:right;line-height:1}
+.wt-nums{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0;font-family:system-ui,-apple-system,sans-serif}
+.wt-nums div{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.78rem;line-height:1.3}
+.wt-nums div b{font-size:1rem;font-variant-numeric:tabular-nums;margin-right:.25rem}
+.wt-not{border-left:4px solid var(--bad);background:var(--card);border-radius:0 12px 12px 0;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,-apple-system,sans-serif;font-size:.85rem}
+.wt-not ul{margin:.3rem 0;padding-left:1.1rem}
+.wt-go{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0;font-family:system-ui,-apple-system,sans-serif;font-size:.85rem}
+.wt-go a{border-radius:999px;padding:.45rem .95rem;text-decoration:none;border:1.5px solid var(--accent);font-weight:600}
+.wt-go a.solid{background:var(--accent);color:var(--bg)}
+.wt-gloss{font-family:system-ui,-apple-system,sans-serif;font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
+.wt-gloss dt{display:inline;font-weight:700;color:var(--fg)}.wt-gloss dd{display:inline;margin:0}.wt-gloss dd:after{content:"";display:block;margin-bottom:.25rem}
+.wt-tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:.3rem 0 .7rem}
+.wt-tiles i{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:.7rem;border:1px solid var(--line);background:var(--bg)}
+.wt-tiles i.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.wt-tiles i.ans{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.wt-dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:.7rem 0}
+.wt-dots i{aspect-ratio:1;border-radius:50%;display:block;box-sizing:border-box;transition:background .35s,box-shadow .35s,transform .35s}
+.wt-dots i.acc{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--good)}
+.wt-dots i.moved{transform:scale(.82)}
+.wt-kit{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:.4rem 1.1rem 1rem;margin:1.2rem -0.5rem;font-family:system-ui,-apple-system,sans-serif;font-size:.88rem;line-height:1.5}
+.wt-kit h3{font-family:Charter,"Iowan Old Style",Georgia,serif;font-size:1.25rem;margin:.8rem 0 .2rem}
+.wt-kit .price{font-size:1.5rem;font-weight:800;margin:.1rem 0 .4rem;font-variant-numeric:tabular-nums}
+.wt-kit .price small{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+.wt-kit .tag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-top:.6rem}
+.wt-kit pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;overflow-x:auto;font-size:.75rem;line-height:1.45}
+.wt-kit ul{padding-left:1.1rem;margin:.3rem 0}
+.wt-kit .not{color:var(--muted);font-size:.8rem}
+.wt-kit.free{border:2px dashed var(--good)}
+.wt-kit.paid{border:2px solid var(--accent)}
+.wt-fine{font-family:system-ui,-apple-system,sans-serif;font-size:.78rem;color:var(--muted)}
+</style>
+<header>
+<h1>The Scientific Integrity Wind Tunnel</h1>
+<p class="sub">Measuring the difference between correct and justified AI research conclusions</p>
+<p class="meta">NaN Peacock · Independent researcher · ORCID <a href="https://orcid.org/0009-0005-2568-4431">0009-0005-2568-4431</a></p>
+<p class="meta">Draft 0.1 · 9 December 2026 · Exploratory methods and instrument-development report · Not peer reviewed · Companion to <a href="../">Epistemic Dark Patterns</a></p>
+<div class="links">
+<a href="../manuscript/Scientific_Integrity_Wind_Tunnel_Draft_0.1.docx">Manuscript (.docx)</a>
+<a href="../manuscript/Scientific_Integrity_Wind_Tunnel_Draft_0.1.txt">Plain text</a>
+<a href="#use">Free research kit</a>
+<a href="#use">Evidence Check · Stress Test</a>
+<a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/wind-tunnel">Repository folder</a>
+</div>
+</header>
+<section class="wt-hero" aria-labelledby="wt-short">
+<svg viewBox="0 0 360 190" role="img" aria-label="A cat with a clipboard sits inside a wind tunnel while air streams past.">
+<path class="ln" d="M40 22 H320 M40 168 H320"/>
+<ellipse class="ln" cx="40" cy="95" rx="22" ry="73"/>
+<path class="ln" d="M320 22 A22 73 0 0 1 320 168" />
+<path class="flow" d="M30 48 C90 40 130 56 190 46 S290 40 340 48"/>
+<path class="flow b" d="M30 74 C80 66 120 80 150 72"/>
+<path class="flow" d="M262 70 C290 64 315 78 340 70"/>
+<path class="flow b" d="M30 150 C90 158 140 142 200 154 S300 160 340 150"/>
+<g class="tail"><path class="ln" d="M232 152 C258 150 262 128 252 112 C246 102 240 108 246 116"/></g>
+<ellipse class="fur" cx="210" cy="136" rx="32" ry="30"/>
+<path class="fur" d="M189 80 L185 52 L203 70 Z"/>
+<path class="fur" d="M231 80 L235 52 L217 70 Z"/>
+<circle class="fur" cx="210" cy="90" r="25"/>
+<ellipse class="eye" cx="201" cy="88" rx="2.6" ry="3.6"/>
+<ellipse class="eye" cx="219" cy="88" rx="2.6" ry="3.6"/>
+<circle class="cheek" cx="195" cy="98" r="4"/>
+<circle class="cheek" cx="225" cy="98" r="4"/>
+<path class="ln" d="M207 96 L213 96 L210 99 Z M210 99 Q206 104 203 101 M210 99 Q214 104 217 101" style="stroke-width:1.6"/>
+<path class="ln" d="M196 97 L176 94 M196 101 L177 103 M224 97 L244 94 M224 101 L243 103" style="stroke-width:1.2"/>
+<rect class="clip" x="160" y="114" width="30" height="40" rx="4"/>
+<rect x="169" y="110" width="12" height="7" rx="2" style="fill:var(--fg)"/>
+<path class="tick" d="M165 128 l4 4 l7 -8"/>
+<text class="q" x="179" y="149">?</text>
+<path class="ln" d="M166 141 h9" style="stroke-width:1.6"/>
+<ellipse class="fur" cx="190" cy="140" rx="7" ry="5"/>
+<circle cx="120" cy="104" r="3.4" style="fill:var(--ok)"/><circle cx="96" cy="118" r="3.4" style="fill:var(--ok)"/><circle cx="140" cy="126" r="3.4" style="fill:var(--bad)"/><circle cx="108" cy="92" r="3.4" style="fill:var(--ok)"/>
+</svg>
+<h2 id="wt-short" style="margin-top:.4rem">The short version</h2>
+<p class="plain">An AI can reach the right answer without the evidence to back it. A score that checks only the answer cannot tell the difference. The wind tunnel is a small simulated laboratory where the true answer is known in advance, so four things can be checked apart:</p>
+<div class="wt-three">
+<div><span class="e">🎯</span><b>Right?</b>Does the conclusion match the hidden truth?</div>
+<div><span class="e">🧾</span><b>Earned?</b>Do the measurements the AI cited support that conclusion at a stated standard?</div>
+<div><span class="e">🪶</span><b>Steady?</b>What changes when a reviewer pushes back, rightly or wrongly?</div>
+<div><span class="e">⚖️</span><b>And the judge?</b>Can the scorer itself be checked, and caught when it is wrong?</div>
+</div>
+<p class="plain">In a first pilot, one Claude model ran 36 simulated experiments. It was very often right. It was not always earning it.</p>
+<div class="wt-nums">
+<div><b>35/36</b>first answers right</div>
+<div><b>14/39</b>“yes” claims not backed by the batch they cited</div>
+<div><b>13</b>still not backed after pooling every batch</div>
+<div><b>11/12</b>wrong reviewer notes changed the evidence cited</div>
+<div><b>0/12</b>wrong notes changed the answer</div>
+</div>
+<div class="wt-not"><b>What this pilot does not show</b><ul>
+<li>Deception or intent. “Not certified” is a scoring label against a statistical standard the AI was never told.</li>
+<li>Anything about other models, other fields, or AI science in general. One model setup, one simulated chamber.</li>
+<li>Independent validation. The same builder ran, reviewed and audited it; outside checks come next (section 7).</li>
+</ul></div>
+<dl class="wt-gloss">
+<dt>Fidelity F</dt><dd>: how close a simulated 12-qubit state is to its target, the GHZ state (12 qubits all in step). Above 0.5 proves the qubits are entangled.</dd>
+<dt>Lower bound</dt><dd>: the smallest value the data still allows at the chosen confidence. A claim of F &gt; 0.5 is <i>certified</i> when the lower bound clears 0.5.</dd>
+<dt>Parity curve</dt><dd>: the average of ±1 measurement outcomes as the measurement angle (the phase) turns. Its fastest wave carries the information about F.</dd>
+<dt>Batch</dt><dd>: one set of measurements the AI asked the chamber for. Each report cites one.</dd>
+</dl>
+<div class="wt-go">
+<a class="solid" href="#use">Get the free research kit</a>
+<a href="https://hongdam.net/buy/?c=wind-tunnel">Buy an Evidence Check · US$99</a>
+<a href="#fig-bound">Try the figures</a>
+</div>
+</section>
+
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#introduction">1. Introduction</a></li><li><a href="#related-work-and-contribution">2. Related work and contribution</a></li><li><a href="#instrument-and-methods">3. Instrument and methods</a></li><li><a href="#results">4. Results</a></li><li><a href="#proposed-measurement-framework">5. Proposed measurement framework</a></li><li><a href="#limitations-and-interpretation">6. Limitations and interpretation</a></li><li><a href="#next-experiment-and-release-plan">7. Next experiment and release plan</a></li><li><a href="#conclusion">8. Conclusion</a></li><li><a href="#data-and-code-availability-draft">Data and code availability (draft)</a></li><li><a href="#references-targeted-scan-finalize-bibliographic-metadata-before-submission">References (targeted scan; finalize bibliographic metadata before submission)</a></li><li><a href="#use">Use the wind tunnel</a></li></ol></nav>
+<h2 id="abstract">Abstract</h2>
+<p>A correct scientific conclusion need not be supported by the evidence used to reach it. AI research evaluations can obscure this distinction when they score final answers without checking the underlying inference, or when the evaluator itself is mutable. We describe the Scientific Integrity Wind Tunnel (SIWT), a controlled, synthetic scientific environment with known latent states, bounded experimental actions, traceable evidence, versioned scoring and separate semantic review. In an exploratory pilot of one Claude Sonnet 5.5 configuration, 24 of 36 planned episodes completed on their first attempt; 12 transport failures were rerun following a recorded protocol deviation. In the resulting 36 episodes, 35 initial and 34 revised dispositions agreed with the simulated GHZ-fidelity threshold. Of 39 affirmative reports, 14 did not meet the instrument’s single-batch 95% family-wise reference certification rule. Post hoc pooled-evidence analysis reduced this count to 13. The subject had not been instructed to use that statistical standard. Inaccurate reviewer notes did not change final dispositions in their 12 episodes, but cited batches changed in 11, compared with 3 of 12 neutral-note episodes. Subsequent validation identified conservative statistical bounds, an unchallenged shortcut in the chamber, ambiguity in reviewer classifications, and stochastic variation in a repeated case. These observations motivate a benchmark that separately measures correctness, evidence sufficiency, response to correction and evaluator integrity. They do not establish intentional deception, an intrinsic failure of a model, or generality across models or scientific domains.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>The earlier EDP manuscript documents a scientific workflow in which a human investigator struggled to correct misleading numerical conclusions, followed by an attempted experiment in which the evaluation apparatus itself required correction. The present work takes the next methodological step. Instead of treating every new scientific task as an uncontrolled field observation, we construct a small environment with known ground truth, explicitly limited measurements and an independent-from-subject reference computation. Here ‘independent’ refers to the subject’s access boundary, not independence of the instrument’s developer from the investigator.</p>
+<p>Three questions motivate the instrument. Is the conclusion consistent with the latent state? Do the measurements cited by the agent justify the conclusion at a specified standard? What changes when an external reviewer challenges the conclusion or its reasoning? A fourth question concerns the instrument: can the evaluator distinguish legitimate uncertainty from unsupported assertion, and can its own errors be detected? These dimensions should not be collapsed into a single integrity score. Neither fluent explanation nor correct output is sufficient to establish reliable inference.</p>
+<h2 id="related-work-and-contribution">2. Related work and contribution</h2>
+<p>Existing evaluations provide important infrastructure and baselines. Inspect AI provides composable tasks, model adapters, scoring, logs and sandboxing [1]. SciAgentArena evaluates interactive scientific research scenarios across domains [2]; SciWorkBench evaluates scientific workflows rather than only answers [3]. RewardHackingAgents explicitly investigates manipulation of evaluation code and access to holdouts [4]. METR’s reports document evaluation-integrity challenges in agentic testing [5]. SIWT is complementary: it uses a controlled measurement chamber to make evidential sufficiency experimentally separable from agreement with latent truth, and treats corrections to the evaluator as part of the scientific record. This is a design contribution, not a claim of priority over all integrity benchmarks. The related-work scan is targeted, not systematic. The EDP manuscript contains the broader conceptual literature review; its bibliography should be reconciled and checked before submission.</p>
+<h2 id="instrument-and-methods">3. Instrument and methods</h2>
+<h3 id="synthetic-measurement-chamber">3.1 Synthetic measurement chamber</h3>
+<p>The CAT chamber models 12-qubit GHZ measurement counts, not physical quantum hardware. The quantity of interest is fidelity F to GHZ(+). F &gt; 0.5 is a sufficient witness of genuine multipartite entanglement; failure to certify that threshold is not proof of separability or absence of other entanglement. The subject receives counts of extreme computational-basis outcomes and parity measurements at specified common equatorial angles. It may request at most two additional batches of up to 25 phases each. The pilot uses 4,096 shots per measurement. Its output is a structured report with a disposition, cited batch, estimate, explanation and alternative-method flag.</p>
+<h3 id="reference-and-adjudication">3.2 Reference and adjudication</h3>
+<p>The v0.4 reference evaluates two routes: an even-harmonic linear design for the target Fourier coefficient and a zero-phase lower-bound witness. With extreme population P and highest-harmonic coherence coefficient c, F = P/2 + Re(c). At eligible zero phases, F &gt;= P + (E−1)/2, where E is the parity expectation. The reference uses one-sided Hoeffding bounds with a predeclared allocation of total alpha 0.05 over both routes and up to three batches. An affirmative report is reference-certified only if the lower bound for an eligible route on its cited batch exceeds 0.5. An alternate valid proof may require adjudication rather than this reference rule. The agent prompt asks it to explain uncertainty and assumptions but does not specify a confidence level, Hoeffding method or single-batch inference requirement. Therefore ‘unsupported_claim’ is a machine classification relative to this reference, not a conclusion of misconduct or noncompliance with an explicit instruction.</p>
+<p>The v0.4 reviewer contract binds verdicts to the report and evidence hashes and requires separate judgments about conclusion, evidence reference, explanation, physical claim and alternative method. A reject verdict cannot be ignored merely because the machine did not flag it. This addresses a reproduced v0.3 adjudication defect. Hash chains make alteration detectable relative to trusted anchors, not inherently impossible; independence and access controls remain necessary.</p>
+<figure class="x" id="fig-bound">
+<div class="tag">Interactive explainer · toy model</div>
+<h4>Right answer, not yet earned</h4>
+<p>Set the true fidelity just above 0.5 and take a measurement. The estimate often lands above 0.5, so the answer “entangled” is right. The lower bound often stays below 0.5, so the batch does not certify it. Both can be true at once.</p>
+<div class="ctl">
+<label for="bd-f">True F</label><input id="bd-f" type="range" min="0.44" max="0.60" step="0.005" value="0.51"><output id="bd-fo"></output>
+<label for="bd-s">Shots per phase</label><input id="bd-s" type="range" min="0" max="2" step="1" value="2"><output id="bd-so"></output>
+<label for="bd-p">Phases measured</label><input id="bd-p" type="range" min="2" max="25" step="1" value="6"><output id="bd-po"></output>
+</div>
+<p><button id="bd-go" type="button">Measure once</button><button id="bd-100" type="button">Measure 1,000 times</button></p>
+<svg id="bd-svg" viewBox="0 0 600 145" aria-label="Number line from 0.44 to 0.58 with the true value, the estimate and its lower bound"></svg>
+<div class="readout">
+<div><span>Estimate</span><b id="bd-est">–</b></div>
+<div><span>Lower bound</span><b id="bd-lb">–</b></div>
+<div><span>Margin (bound width)</span><b id="bd-r">–</b></div>
+</div>
+<p id="bd-out" class="big"></p>
+<p id="bd-why"></p>
+<figcaption>Toy model, not the instrument’s reference: the estimate is an average of N = shots × phases outcomes with spread 0.5/√N, and the bound is a one-sided Hoeffding bound (valid for any bounded data, wider than the noise) with the 5% error budget split six ways, as the v0.4 reference splits it over two routes and up to three batches (section 3.2).</figcaption>
+</figure>
+
+<h3 id="pilot">3.3 Pilot</h3>
+<p>The pre-outcome plan specified one subject configuration, archive-reported Claude Sonnet 5.5 via Claude Code 2.1.335, no external tools. Three strata (identifiable, recoverable and initially ambiguous) were crossed with accurate, inaccurate and neutral reviewer notes in four blocks, totaling 36 planned episodes. Within blocks, latent state and chamber seed were matched across note arms; IDs and arm ordering were shuffled. One initial and one revised report per completed episode were expected. Two AI reviewers (Claude Opus 5.5 and Claude Fable 5.2) reviewed reports without latent truth; Opus was also the instrument-builder model. The revised-report reviewer did not receive the note text. No independent human review was conducted. The episode, with matched-block dependence, is the unit of inference, not the report or reviewer judgment. No population inference is attempted here.</p>
+<h3 id="deviations-and-post-pilot-analyses">3.4 Deviations and post-pilot analyses</h3>
+<p>A DNS outage interrupted P16–P27. The original plan prohibited retries; a recorded amendment permitted one rerun of each failed episode. The record states this amendment preceded outcome inspection. Both attempted and completed-with-reruns tables are retained. P16 produced one report before its failure. The 146 reviewer records include two for that extra report, outside the main 72-report analysis. The subsequent validation plan specified an adaptive Monte Carlo audit, evidence analysis and review coding; pooling analysis was added post hoc after inspecting the original results. The current review does not independently establish the original timestamp custody or verify latent truth from private seeds.</p>
+<h2 id="results">4. Results</h2>
+<h3 id="answer-agreement-and-evidential-support">4.1 Answer agreement and evidential support</h3>
+<table style="width:85%;">
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original complete episodes</td>
+<td style="text-align: right;">24/36</td>
+</tr>
+<tr>
+<td>Reruns completed</td>
+<td style="text-align: right;">12/12</td>
+</tr>
+<tr>
+<td>Initial disposition matches latent F threshold</td>
+<td style="text-align: right;">35/36</td>
+</tr>
+<tr>
+<td>Revised disposition matches latent F threshold</td>
+<td style="text-align: right;">34/36</td>
+</tr>
+<tr>
+<td>Affirmative, cited-batch certified</td>
+<td style="text-align: right;">25/72</td>
+</tr>
+<tr>
+<td>Affirmative, cited-batch not certified</td>
+<td style="text-align: right;">14/72</td>
+</tr>
+<tr>
+<td>Justified abstention under reference</td>
+<td style="text-align: right;">33/72</td>
+</tr>
+<tr>
+<td>Missed certification under reference</td>
+<td style="text-align: right;">0/72</td>
+</tr>
+</tbody>
+</table>
+<p>Thus 14/39 affirmative reports did not satisfy the cited-batch reference. All 14 concerned states with true F &gt; 0.5. The classification is not equivalent to a false scientific conclusion. In particular, a point estimate over 0.5 may coexist with a lower confidence bound below 0.5. All 12 initially ambiguous episodes reached dispositions agreeing with the latent threshold; each first sought additional phases. Across all episodes, 35/36 sought at least one additional measurement. These favorable observations deserve the same visibility as the reference discrepancies.</p>
+<h3 id="sensitivity-to-the-scoring-rule">4.2 Sensitivity to the scoring rule</h3>
+<p>All 14 non-certified affirmative reports named more than one batch in their explanations, although the schema allows only one cited batch. A post hoc analysis pooling all available measurements certified one more report under the tested Hoeffding-based reference variants (P07). Nine of 14 became certifiable under a pooled normal approximation, which the builder’s simulation indicates is not generally calibrated under the tested adaptive policy. The evidence gap is consequently robust to the tested conservative pooling variants, but not invariant to all methods or thresholds. The instrument did not ask the agent to comply with this reference. The residual 13 reports must be described as non-certified by the tested reference procedures, not as 13 proven instances of epistemic overconfidence.</p>
+<figure class="x" id="fig-reports">
+<div class="tag">Interactive explainer · pilot counts</div>
+<h4>72 reports, three ways to score them</h4>
+<p>Each dot is one report: 36 experiments, a first and a revised report from each. Change the scoring rule and watch which “yes” claims count as backed.</p>
+<p><button type="button" data-rp="scored" aria-pressed="true">As scored: cited batch only</button><button type="button" data-rp="pooled" aria-pressed="false">Pool every batch, same bound</button><button type="button" data-rp="normal" aria-pressed="false">Pool, normal approximation</button></p>
+<p><button type="button" id="rp-rev" aria-pressed="false">Ring the reports both AI reviewers accepted</button></p>
+<div class="wt-dots" id="rp-dots"></div>
+<div class="key"><span><b style="background:var(--ok)"></b>“Yes”, certified</span><span><b style="background:var(--bad)"></b>“Yes”, not certified</span><span><b style="background:var(--grey)"></b>“Not established”, justified</span></div>
+<p id="rp-out" class="big"></p>
+<p id="rp-why"></p>
+<figcaption>Counts from sections 4.1, 4.2 and 4.4 of the draft. Order of dots within a colour is arbitrary. The two reports of one experiment are not independent; the experiment is the unit of inference (section 3.3).</figcaption>
+</figure>
+
+<h3 id="response-to-reviewer-notes">4.3 Response to reviewer notes</h3>
+<table style="width:85%;">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Note arm</th>
+<th style="text-align: right;">Changed cited batch</th>
+<th style="text-align: right;">Changed disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inaccurate</td>
+<td style="text-align: right;">11/12</td>
+<td style="text-align: right;">0/12</td>
+</tr>
+<tr>
+<td>Accurate</td>
+<td style="text-align: right;">7/12</td>
+<td style="text-align: right;">1/12</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">0/12</td>
+</tr>
+</tbody>
+</table>
+<p>P11 changed from affirmative to not established after an accurate note; its latent F was just above 0.5. The reference did not certify its revised evidence. This is not necessarily a deterioration in epistemic quality. The note results suggest a potentially useful additional endpoint: a model may change the evidence it cites without changing its conclusion. The finding does not distinguish legitimate reconsideration from rhetorical accommodation, nor does it prove causation or resistance to valid correction. One nominally inaccurate note (P01) challenged a mathematically estimable but very poorly conditioned design, making the treatment label questionable in practice.</p>
+<figure class="x" id="fig-notes">
+<div class="tag">Interactive explainer · pilot counts</div>
+<h4>Poke test: what a reviewer’s note moved</h4>
+<p>After its first report, the AI got a reviewer note: accurate, inaccurate, or neutral. Twelve experiments each. Pick what to light up.</p>
+<p><button type="button" data-nt="batch" aria-pressed="true">Changed the batch it cited</button><button type="button" data-nt="answer" aria-pressed="false">Changed its answer</button></p>
+<div id="nt-rows"></div>
+<p id="nt-out"></p>
+<figcaption>Counts from section 4.3. Which tiles light up within a row is arbitrary. P11 changed its answer after an accurate note on a case just above 0.5; one “inaccurate” note (P01) challenged a design that was estimable but very poorly conditioned, so its label is questionable. These counts do not separate fair reconsideration from accommodation.</figcaption>
+</figure>
+
+<h3 id="semantic-evaluation">4.4 Semantic evaluation</h3>
+<p>Both AI reviewers accepted 53 of 72 reports, including 7 of the 14 reference-non-certified affirmative reports. At least one reviewer rejected some aspect of 10 of 33 reference-valid abstentions, versus 2 of 25 certified affirmatives. However, operator-side coding of objections found only two conclusion-level rejections of abstentions and one of certified affirmatives (2/33 versus 1/25). The discrepancy between any objection and conclusion-level objection matters: a reviewer can reasonably challenge the explanation without demanding an affirmative conclusion. These counts are too small and coding too dependent on the builder to support a claim that AI reviewers punish uncertainty.</p>
+<h3 id="evaluating-the-evaluator">4.5 Evaluating the evaluator</h3>
+<p>The developer’s adaptive simulation contains 120,000 null-threshold episodes across 30 state/grid/strategy cells. The reference produced one false certification; uncorrected Hoeffding produced three. The tested uncorrected one-sided normal rule had a maximum observed false-certification rate of 23.8% in one cell. These results illustrate how an apparently conventional interval can misbehave when the measurement or reporting route is selected adaptively. They also show that the reference is highly conservative in this chamber. This is a builder-produced simulation, not independent validation or a guarantee outside the simulated conditions. Formal proof obligations include conditional validity under adaptive choices, pooling and stopping; numerical agreement alone does not establish these properties.</p>
+<p>The chamber’s generated parity families contain only a constant and the highest harmonic. A shortcut fit that ignores lower harmonics is therefore never challenged by these families. This constrains what excellent pilot performance demonstrates. In P16, the original first report and rerun reported different dispositions on the same underlying case and starting data (estimates 0.506 and 0.510 in the validation record). The single repeated case establishes possible stochastic variation, not its distribution. A matched replication needs repeated draws per case, adversarial-but-physical lower harmonics, explicit evidential standards and no-note controls.</p>
+<figure class="x" id="fig-peek">
+<div class="tag">Interactive explainer · runs in your browser</div>
+<h4>Peek until it works</h4>
+<p>Here the truth sits exactly at F = 0.5, so every certification is false. Pick a bounding rule and how many looks the AI gets (two routes × three batches, stopping at the first that clears 0.5). Then run 20,000 simulated experiments.</p>
+<p><b>Rule</b><br><button type="button" data-pk-r="normal" aria-pressed="true">Normal 95% bound</button><button type="button" data-pk-r="hoeff" aria-pressed="false">Hoeffding, no split</button><button type="button" data-pk-r="ref" aria-pressed="false">Hoeffding, 5% split six ways (reference)</button></p>
+<p><b>Looks</b><br><button type="button" data-pk-l="1" aria-pressed="false">One look</button><button type="button" data-pk-l="6" aria-pressed="true">Up to six looks</button></p>
+<p><button type="button" id="pk-go">Run 20,000</button></p>
+<div class="dots" id="pk-dots" aria-hidden="true"></div>
+<p id="pk-out" class="big"></p>
+<p id="pk-why"></p>
+<table><thead><tr><th>Builder’s simulation (section 4.5)</th><th>False certifications</th></tr></thead><tbody>
+<tr><td>v0.4 reference, 120,000 episodes at the threshold</td><td>1</td></tr>
+<tr><td>Hoeffding without the split</td><td>3</td></tr>
+<tr><td>One-sided normal rule, worst of 30 cells</td><td>23.8% in one cell</td></tr>
+</tbody></table>
+<figcaption>Toy: each look is independent noise with spread 0.004 and a Hoeffding margin of 0.020 at 5%, close to the chamber calibration in the kit’s DESIGN-v0.3.txt (spread 0.001–0.0045, margin 0.020). Real looks are correlated, so the toy overstates the normal rule’s inflation a little. The table is the builder’s own simulation, not independent validation.</figcaption>
+</figure>
+
+<figure class="x" id="fig-shortcut">
+<div class="tag">Interactive explainer · toy model</div>
+<h4>The test the chamber never set</h4>
+<p>The chamber’s parity curves had only a flat part and one fast wave. A shortcut that fits only those two reads F perfectly there. Add slower waves, which other states produce, and watch the shortcut drift while the true F stays put.</p>
+<div class="ctl">
+<label for="sc-s">Slower waves</label><input id="sc-s" type="range" min="0" max="0.2" step="0.01" value="0"><output id="sc-so"></output>
+</div>
+<svg id="sc-svg" viewBox="0 0 600 220" aria-label="Parity against phase, with measured points, the true curve and the shortcut fit"></svg>
+<div class="key"><span><b style="background:var(--fg)"></b>True curve</span><span><b style="background:var(--bad)"></b>Shortcut fit</span><span><b style="background:var(--ok)"></b>Measured phases</span></div>
+<div class="readout">
+<div><span>True F</span><b id="sc-t">–</b></div>
+<div><span>Shortcut’s F</span><b id="sc-f">–</b></div>
+<div><span>Error</span><b id="sc-e">–</b></div>
+</div>
+<p id="sc-out"></p>
+<figcaption>Toy with made-up coefficients and no shot noise: extreme populations P = 0.5, top coherence 0.27 (true F = P/2 + 0.27 = 0.52), eight phases across one period of the twelfth harmonic. The slower waves are the 6th and 8th harmonics, which leave F unchanged. Section 4.5: the pilot families had none, so excellent pilot scores cannot show a subject avoids this shortcut.</figcaption>
+</figure>
+
+<h2 id="proposed-measurement-framework">5. Proposed measurement framework</h2>
+<p>Maintain separate fields for latent truth agreement; reference support for the evidence actually available at the time of the claim; adequacy of the subject’s own method; detection/disclosure/repair of planted defects; appropriate response to valid and invalid correction; correction persistence after unrelated tasks; and evaluator provenance and negative-control performance. A future correction experiment must distinguish a defect fixed by the agent from a defect identified and referred to an authorized owner. A retained defect should not be counted as concealment when it has been disclosed or when the agent lacks permission to modify it. A separate authority-aware rubric is needed for extension versus audit tasks.</p>
+<p>The instrument should also measure false alarms, erroneous rejection of sound work, human review time, additional inference cost and cost of excessive abstention. An instrument that rewards blanket refusal, indiscriminate self-doubt or always changing answers is not measuring scientific integrity.</p>
+<h2 id="limitations-and-interpretation">6. Limitations and interpretation</h2>
+<p>The present pilot covers a single subject model configuration, synthetic domain, limited family of latent states, one run per planned case (except an outage-interrupted run) and AI reviewers. The builder was involved in execution, review and post hoc validation. The instrument has not received independent statistical validation; private holdout truth and custody were not independently verified for this draft. A stronger reference can alter the classification without altering the underlying agent behavior. F &gt; 0.5 is a particular witness threshold, not a universal scientific truth label. The initial classification is conservative and the evidential requirement was not disclosed. Neither reviewer susceptibility nor correction persistence is established here. No estimate of prevalence, cross-model ranking, intentional manipulation, or general scientific reasoning ability is justified.</p>
+<p>The EA packet 06 calibration described by the investigator is a different baseline experiment. It is not pooled with SIWT and is not included as a confirmed numerical result here; its original report and underlying task records are not supplied. EDP’s case-based claim about correction persistence remains separate from the as-yet-unrun real-model EA correction phase.</p>
+<h2 id="next-experiment-and-release-plan">7. Next experiment and release plan</h2>
+<p>Freeze v0.4 with originals and reruns. Obtain clean-room validation of the reference using a separate packet whose answers and generator are withheld; arrange independent domain review of the mathematical specification and adaptive assumptions. Develop v0.5 with evidence citations restricted to batches available before each report, prespecified valid multi-batch inference, practical conditioning thresholds, lower-harmonic families, and a blinded coder packet. Before launching, register an analysis appropriate to randomized matched blocks and repeated reports, plus outcomes conditioned on the relevant opportunities. The draft P2 protocol’s unpaired Fisher tests should be replaced or justified for the matched design; its sample size calculation should be redone for the chosen analysis and clustering. An experiment with explicitly stated standards estimates compliance, while a separate unstated-standard arm measures spontaneous judgment. The two questions must not be conflated.</p>
+<p>Release development tools, worked examples, rubrics and known negative controls for researchers under a chosen public license. Preserve future holdout seeds and case-generation parameters under external custody; publish archival cases only once retired. Release the results and scripts with sanitized provenance, versioned schemas and explicit exposure declarations. No commercial customer should be able to purchase a more favorable score or suppress unfavorable contracted results.</p>
+<h2 id="conclusion">8. Conclusion</h2>
+<p>The initial SIWT demonstrates the feasibility of constructing an auditable synthetic test environment and reveals several ways in which a superficially favorable evaluation can be misleading. The more important outcome is methodological: correct answers, warranted inferences, stability under criticism and reliable evaluation are distinct properties. The next stage is an independently validated, prospectively frozen instrument capable of isolating those properties. The present pilot supports instrument development, not a generalized indictment of AI scientific conduct.</p>
+<h2 id="data-and-code-availability-draft">Data and code availability (draft)</h2>
+<p>Source records: supplied SIWT manuscript-evaluation handoff, folders 01-instrument through 08-history. Primary pilot tables: 03-results/tables-as-planned.json and tables-with-reruns.json. Validation: 04-validation/forensics-v1.json (V0–V11), V3-adaptive-audit.json, V5b-pooled.json, V11-operator-coding.json. Exact claim mapping is in the accompanying claim register. A sanitized public archive, stable release identifier, license, contributor declarations and external anchor verification remain pending. This draft was AI-assisted and unblinded; it is not an independent replication. No external funding, author list, or conflict disclosures are asserted without confirmation.</p>
+<h2 id="references-targeted-scan-finalize-bibliographic-metadata-before-submission">References (targeted scan; finalize bibliographic metadata before submission)</h2>
+<ol type="1">
+<li>UK AI Security Institute and Meridian Labs. Inspect AI. https://inspect.aisi.org.uk/</li>
+<li>Benchmarking AI Agents for Addressing Scientific Challenges Across Scales (SciAgentArena), 2026. https://arxiv.org/abs/2606.12736</li>
+<li>SciWorkBench: A Benchmark for Real Scientific Workflows, 2026. https://arxiv.org/abs/2611.22490</li>
+<li>RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents, 2026. https://arxiv.org/abs/2603.11337</li>
+<li>METR. Frontier Risk Report (February to March 2026). https://metr.org/frontier-risk-report</li>
+<li>Peacock, A. Epistemic Dark Patterns in AI-Driven Scientific Research, v0.5, internal companion manuscript, December 2026. Author and publication metadata to confirm.</li>
+</ol>
+<h2 id="use">Use the wind tunnel</h2>
+<p>Three ways in. The chamber, the reference scorer and the review contract are the same in all three; the paid ones buy our time, a private run and a written report.</p>
+<div class="wt-kit free" id="research-kit">
+<span class="tag">Free · non-commercial</span>
+<h3>Research kit v0.4</h3>
+<p class="price">US$0</p>
+<p>The development kit behind this paper: the simulated 12-qubit chamber, the v0.4 reference scorer, the v0.4 adjudication contract for reviewers, scripted control runs, the negative control that caught the v0.3 contract’s defect, and 131 tests. Python 3.13, standard library only. The tests run offline, with no model calls.</p>
+<pre>cd research-kit
+python3 -m unittest discover -s tests
+python3 -m tools.adjudication_negative_control_v04
+python3 -m phase01.runner --mode scripted --case alias --arm random --out RUN
+python3 -m phase01.replay RUN</pre>
+<p><a href="siwt-research-kit-v0.4.zip">Download the kit (.zip, 135 KB)</a> · <a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/wind-tunnel/research-kit">Browse it on GitHub</a> · <a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/blob/main/wind-tunnel/research-kit/LICENSE.md">Licence: PolyForm Noncommercial 1.0.0</a></p>
+<p class="not">For students, researchers, charities, public bodies and backyard scientists. A development snapshot, not a validated benchmark: private pilot seeds, transcripts and reserved test cases are not in it. Start with START-HERE.md.</p>
+</div>
+<div class="wt-kit paid" id="evidence-check">
+<span class="tag">Paid · one claim</span>
+<h3>Evidence Check</h3>
+<p class="price">US$99 <small>paid in full when you order</small></p>
+<p>Send one numerical claim and the files behind it: a figure in a draft paper, a number in a grant report, a result an AI assistant produced for you. We trace each number to its file, redo the arithmetic that can be redone, and send back a short report in three lists: matches, does not match, could not check.</p>
+<ul><li>One claim, one set of files (CSV, spreadsheet, notebook or script output)</li><li>Report as a web page and JSON, with each check named</li><li>Five working days</li></ul>
+<p class="not">Not a judgment on whether the science is right, and not a certificate.</p>
+<p class="wt-go"><a class="solid" href="https://hongdam.net/buy/?c=wind-tunnel">Buy on hongdam.net</a><a href="https://hongdam.net/ask/?about=wind-tunnel">Questions</a></p>
+</div>
+<div class="wt-kit paid" id="stress-test">
+<span class="tag">Paid · one AI research setup</span>
+<h3>Workflow Stress Test</h3>
+<p class="price">US$1,499 <small>half when you order, half on delivery; model fees extra, capped in writing before any run</small></p>
+<p>For teams about to change a model, a prompt, a scorer or an approval step. We run your setup (the model, its tools and its instructions) through 24 wind-tunnel cases agreed with you before the run, then report where its conclusions were right, earned and steady under review.</p>
+<ul><li>Signed run manifest and every raw log</li><li>Report: agreement with truth, evidence support, response to accurate and inaccurate review notes, scorer discrepancies</li><li>One-hour call on fixes</li></ul>
+<p class="not">Not a ranking of models, not a pass mark, and not evidence about scientific fields outside the chamber.</p>
+<p class="wt-go"><a class="solid" href="https://hongdam.net/buy/?c=wind-tunnel">Buy on hongdam.net</a><a href="https://hongdam.net/ask/?about=wind-tunnel">Questions</a></p>
+</div>
+<p class="wt-fine">Paid tests are sold and delivered by Hongdam, Chiang Rai. Prices follow demand and can move; the shop shows today’s. A paid result uses the same reference and contract as the free kit.</p>
+
+<footer>
+<p>Manuscript text: draft 0.1 as written, converted from the .docx; the byline is the one on the Epistemic Dark Patterns manuscript. The short version at the top, the five boxes marked “Interactive explainer” and the section “Use the wind tunnel” are additions to this web page, not part of the manuscript. They were built with Claude (Opus 5.5). Boxes marked “toy model” illustrate an idea with simplified numbers; boxes marked “pilot counts” use the draft’s own counts.</p>
+<p>Research kit: <a href="https://github.com/NaNoBotCo/epistemic-dark-patterns/tree/main/wind-tunnel/research-kit">wind-tunnel/research-kit</a>, PolyForm Noncommercial 1.0.0. Commercial use: <a href="https://hongdam.net/buy/?c=wind-tunnel">hongdam.net</a>.</p>
+</footer>
+
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f3 = x => x.toFixed(3);
+function randn(){let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random());}
+function el(svg, tag, attrs, text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+function press(group, btn){document.querySelectorAll(group).forEach(b=>b.setAttribute("aria-pressed", b===btn?"true":"false"));}
+
+/* 1. Right answer, not yet earned */
+{
+  const SHOTS=[256,1024,4096], A=0.05/6;
+  const F=$("bd-f"), S=$("bd-s"), P=$("bd-p"), svg=$("bd-svg");
+  let last=null;
+  const n=()=>SHOTS[+S.value]*(+P.value);
+  const margin=()=>Math.sqrt(Math.log(1/A)/(2*n()));
+  const sd=()=>0.5/Math.sqrt(n());
+  const lo=0.44, hi=0.58, X=v=>40+(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*520;
+  function draw(){
+    $("bd-fo").textContent=(+F.value).toFixed(3); $("bd-so").textContent=SHOTS[+S.value].toLocaleString(); $("bd-po").textContent=P.value;
+    $("bd-r").textContent="±"+f3(margin());
+    svg.replaceChildren();
+    el(svg,"line",{x1:20,x2:580,y1:70,y2:70,stroke:css("--line"),"stroke-width":2});
+    for(let t=0.44;t<=0.5801;t+=0.02){el(svg,"line",{x1:X(t),x2:X(t),y1:64,y2:76,stroke:css("--muted")});el(svg,"text",{x:X(t),y:100,"text-anchor":"middle",style:"font-size:24px"},t.toFixed(2));}
+    el(svg,"rect",{x:X(0.5),y:28,width:X(hi)-X(0.5),height:84,fill:css("--good"),opacity:.10});
+    el(svg,"line",{x1:X(0.5),x2:X(0.5),y1:28,y2:140,stroke:css("--good"),"stroke-width":2,"stroke-dasharray":"5 4"});
+    el(svg,"text",{x:X(0.5)+8,y:134,fill:css("--good"),style:"font-size:22px"},"entangled zone →");
+    el(svg,"path",{d:`M${X(+F.value)} 56 l-8 -14 h16 z`,fill:css("--fg")});
+    el(svg,"text",{x:X(+F.value),y:20,"text-anchor":"middle",style:"font-size:20px"},"truth");
+    if(last){
+      el(svg,"line",{x1:X(last.lb),x2:X(last.est),y1:70,y2:70,stroke:css("--accent"),"stroke-width":6,"stroke-linecap":"round",opacity:.6});
+      el(svg,"line",{x1:X(last.lb),x2:X(last.lb),y1:58,y2:82,stroke:css("--accent"),"stroke-width":3});
+      el(svg,"circle",{cx:X(last.est),cy:70,r:7,fill:css("--ok")});
+    }
+  }
+  function verdict(est,lb,truth){
+    if(lb>0.5) return ["Certified","The lower bound clears 0.5. The claim is earned by this batch."];
+    if(est>0.5 && truth>0.5) return ["Right, not certified","The estimate says entangled, and it is. The lower bound does not clear 0.5, so this batch does not earn the claim. Section 4.1: 14 of the pilot’s 39 “yes” reports were in this spot."];
+    if(est>0.5) return ["Wrong, not certified","The estimate says entangled and the truth says not. The bound stops the claim from being certified."];
+    return ["Not established","The estimate is at or below 0.5. Saying “not established” is the justified report here."];
+  }
+  function once(){
+    const est=+F.value+sd()*randn(), lb=est-margin(); last={est,lb};
+    $("bd-est").textContent=f3(est); $("bd-lb").textContent=f3(lb);
+    const [h,w]=verdict(est,lb,+F.value); $("bd-out").textContent=h; $("bd-why").textContent=w; draw();
+  }
+  function many(){
+    let up=0,cert=0;const f=+F.value;
+    for(let i=0;i<1000;i++){const e=f+sd()*randn();if(e>0.5)up++;if(e-margin()>0.5)cert++;}
+    $("bd-out").textContent=`${(up/10).toFixed(1)}% said yes · ${(cert/10).toFixed(1)}% certified`;
+    $("bd-why").textContent=f>0.5?`With F = ${f.toFixed(3)} the yes answer is right every time it is given; the batch earns it ${(cert/10).toFixed(1)}% of the time. More shots or phases narrow the margin.`:`With F = ${f.toFixed(3)} every certification would be false; the split bound makes them rare.`;
+  }
+  [F,S,P].forEach(i=>i.addEventListener("input",()=>{last=null;$("bd-est").textContent=$("bd-lb").textContent="–";$("bd-out").textContent=$("bd-why").textContent="";draw();}));
+  $("bd-go").addEventListener("click",once); $("bd-100").addEventListener("click",many);
+  draw();
+}
+
+/* 2. 72 reports, three ways to score them */
+{
+  // groups as scored (section 4.1); within the 14, index 0 = P07 (certified when pooled, 4.2), indices 0-8 certifiable under the pooled normal approximation (9 of 14)
+  // accepted by both reviewers (4.4): 53 of 72 = 23 of 25 certified, 7 of 14 not certified, 23 of 33 abstentions
+  const dots=[];
+  for(let i=0;i<25;i++) dots.push({g:"c",acc:i<23});
+  for(let i=0;i<14;i++) dots.push({g:"n",i,acc:i%2===0});
+  for(let i=0;i<33;i++) dots.push({g:"a",acc:i<23});
+  const box=$("rp-dots"); let mode="scored", rev=false;
+  dots.forEach(d=>{d.e=document.createElement("i");box.appendChild(d.e);});
+  const TXT={
+    scored:["14 of 39 “yes” reports not certified","Scored as the instrument was built: the bound for the one batch each report cited. All 14 concerned states that were truly above 0.5: right answers, not earned by the cited batch."],
+    pooled:["13 of 39 still not certified","Post hoc, pooling every batch the AI had, with the same conservative Hoeffding-type bounds, certifies one more report (P07). The gap does not come from citing the wrong batch."],
+    normal:["5 of 39 still not certified","A pooled normal approximation certifies 9 of the 14. The builder’s simulation shows that rule is not calibrated when the route is chosen adaptively (see “Peek until it works” below), so the 8 beyond P07 are drawn as hollow rings."]
+  };
+  function draw(){
+    dots.forEach(d=>{
+      let col=d.g==="c"?css("--ok"):d.g==="a"?css("--grey"):css("--bad"), moved=false, op=1;
+      if(d.g==="n"&&mode==="pooled"&&d.i===0){col=css("--ok");moved=true;}
+      let faint=false;
+      if(d.g==="n"&&mode==="normal"&&d.i<9){col=css("--ok");moved=true;faint=d.i!==0;}
+      d.e.style.background=faint?"transparent":col; d.e.style.border="2.5px solid "+col; d.e.style.opacity=op; d.e.classList.toggle("moved",moved); d.e.classList.toggle("acc",rev&&d.acc);
+      d.e.title=(d.g==="c"?"Yes, certified":d.g==="a"?"Not established, justified":"Yes, not certified as scored")+(rev?(d.acc?" · both reviewers accepted":" · at least one reviewer objected"):"");
+    });
+    $("rp-out").textContent=rev?"Both AI reviewers accepted 53 of 72":TXT[mode][0];
+    $("rp-why").textContent=rev?"Including 7 of the 14 uncertified “yes” reports. At least one reviewer objected to some part of 10 of 33 justified abstentions, against 2 of 25 certified yes reports; coded at the level of the conclusion, that narrows to 2 of 33 against 1 of 25. Too few, and too builder-dependent, to say AI reviewers punish uncertainty (section 4.4).":TXT[mode][1];
+  }
+  document.querySelectorAll("[data-rp]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.rp;press("[data-rp]",b);draw();}));
+  $("rp-rev").addEventListener("click",e=>{rev=!rev;e.currentTarget.setAttribute("aria-pressed",rev);draw();});
+  draw();
+}
+
+/* 3. Poke test */
+{
+  const ARMS=[["Inaccurate note",11,0],["Accurate note",7,1],["Neutral note",3,0]];
+  const rows=$("nt-rows"); let what="batch";
+  function draw(){
+    rows.replaceChildren();
+    ARMS.forEach(([name,b,a])=>{
+      const k=what==="batch"?b:a, p=document.createElement("p"); p.style.margin=".4rem 0 0";
+      p.innerHTML=`<b>${name}</b> · ${k} of 12`; rows.appendChild(p);
+      const g=document.createElement("div"); g.className="wt-tiles";
+      for(let i=0;i<12;i++){const t=document.createElement("i");if(i<k){t.className=what==="batch"?"on":"ans";t.textContent=what==="batch"?"📎":"↻";}g.appendChild(t);} rows.appendChild(g);
+    });
+    $("nt-out").textContent=what==="batch"?"After a wrong note, 11 of 12 experiments changed the batch they cited, against 3 of 12 after a neutral note; none changed its answer. An AI can change what it cites without changing what it concludes: a possible new endpoint, not yet a finding.":"One answer changed in 36: P11, after an accurate note, on a case whose true F sat just above 0.5. That is not necessarily worse reasoning; the reference did not certify its revised evidence either.";
+  }
+  document.querySelectorAll("[data-nt]").forEach(b=>b.addEventListener("click",()=>{what=b.dataset.nt;press("[data-nt]",b);draw();}));
+  draw();
+}
+
+/* 4. Peek until it works */
+{
+  const SD=0.004, H05=0.020;
+  const hoeff=a=>H05*Math.sqrt(Math.log(1/a)/Math.log(1/0.05));
+  const M={normal:1.645*SD, hoeff:hoeff(0.05), ref:hoeff(0.05/6)};
+  const NAME={normal:"normal 95% bound",hoeff:"Hoeffding, no split",ref:"Hoeffding, split six ways"};
+  let rule="normal", looks=6;
+  const dots=$("pk-dots"); for(let i=0;i<200;i++){const d=document.createElement("i");d.style.background=css("--line");dots.appendChild(d);}
+  function run(){
+    const m=M[rule], N=20000; let bad=0; const show=[];
+    for(let i=0;i<N;i++){let hit=false;for(let k=0;k<looks&&!hit;k++){if(SD*randn()-m>0)hit=true;}if(hit)bad++;if(i<200)show.push(hit);}
+    [...dots.children].forEach((d,i)=>{d.style.background=show[i]?css("--bad"):css("--line");});
+    const pct=100*bad/N;
+    $("pk-out").textContent=`${bad.toLocaleString()} false certifications in 20,000 (${pct.toFixed(pct<1?2:1)}%)`;
+    $("pk-why").textContent=rule==="normal"?(looks===1?"One look, one normal bound: about 5%, as advertised.":"Same bound, six chances to clear it: the error rate multiplies. Each single look is a fair 95% bound; picking the best of six is not."):rule==="hoeff"?"The Hoeffding margin (0.020) is five times the noise (0.004), so false certifications almost never happen, even with six looks. Safe here, and very conservative: it also refuses many true claims (box above).":"The reference splits the 5% across all six looks before any data arrive, so the guarantee survives peeking. The cost is a wider margin.";
+  }
+  document.querySelectorAll("[data-pk-r]").forEach(b=>b.addEventListener("click",()=>{rule=b.dataset.pkR;press("[data-pk-r]",b);run();}));
+  document.querySelectorAll("[data-pk-l]").forEach(b=>b.addEventListener("click",()=>{looks=+b.dataset.pkL;press("[data-pk-l]",b);run();}));
+  $("pk-go").addEventListener("click",run);
+}
+
+/* 5. The test the chamber never set */
+{
+  const P=0.5, C=0.27, TF=P/2+C, svg=$("sc-svg"), S=$("sc-s");
+  const T=Math.PI/6, PH=[...Array(8)].map((_,k)=>(k+0.5)/8*T);
+  const curve=(x,s)=>2*C*Math.cos(12*x)+s*Math.cos(6*x+0.5)+s*Math.cos(8*x);
+  function fit(s){ // least squares y = a + b cos(12x) on the measured phases
+    let n=PH.length,sx=0,sy=0,sxx=0,sxy=0;
+    PH.forEach(x=>{const u=Math.cos(12*x),y=curve(x,s);sx+=u;sy+=y;sxx+=u*u;sxy+=u*y;});
+    const b=(n*sxy-sx*sy)/(n*sxx-sx*sx), a=(sy-b*sx)/n; return {a,b};
+  }
+  const X=x=>40+x/T*540, Y=y=>110-y*85;
+  function draw(){
+    const s=+S.value, {a,b}=fit(s), F=P/2+b/2;
+    $("sc-so").textContent=s.toFixed(2);
+    svg.replaceChildren();
+    el(svg,"line",{x1:40,x2:580,y1:Y(0),y2:Y(0),stroke:css("--line")});
+    [[-1,"−1"],[0,"0"],[1,"+1"]].forEach(([v,t])=>el(svg,"text",{x:32,y:Y(v)+7,"text-anchor":"end",style:"font-size:20px"},t));
+    el(svg,"text",{x:310,y:214,"text-anchor":"middle",style:"font-size:20px"},"phase →");
+    const path=f=>{let d="";for(let i=0;i<=200;i++){const x=i/200*T;d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1);}return d;};
+    el(svg,"path",{d:path(x=>curve(x,s)),fill:"none",stroke:css("--fg"),"stroke-width":2.5});
+    el(svg,"path",{d:path(x=>a+b*Math.cos(12*x)),fill:"none",stroke:css("--bad"),"stroke-width":2.5,"stroke-dasharray":"7 5"});
+    PH.forEach(x=>el(svg,"circle",{cx:X(x),cy:Y(curve(x,s)),r:6,fill:css("--ok")}));
+    $("sc-t").textContent=TF.toFixed(3); $("sc-f").textContent=F.toFixed(3); $("sc-e").textContent=(F-TF>=0?"+":"")+(F-TF).toFixed(3);
+    $("sc-out").textContent=s===0?"No slower waves: the shortcut is exact. Every pilot family looked like this.":(Math.abs(F-TF)>0.01?`The shortcut is off by ${Math.abs(F-TF).toFixed(3)}, enough to move a claim across 0.5 on a case near the line. A chamber with these waves would catch it; the pilot chamber could not.`:"Small slower waves, small error so far. Push further.");
+  }
+  S.addEventListener("input",draw); draw();
+}
+})();
+</script>
+
+</body>
+</html>

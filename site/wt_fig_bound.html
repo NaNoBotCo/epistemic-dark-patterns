@@ -1,0 +1,20 @@
+<figure class="x" id="fig-bound">
+<div class="tag">Interactive explainer · toy model</div>
+<h4>Right answer, not yet earned</h4>
+<p>Set the true fidelity just above 0.5 and take a measurement. The estimate often lands above 0.5, so the answer “entangled” is right. The lower bound often stays below 0.5, so the batch does not certify it. Both can be true at once.</p>
+<div class="ctl">
+<label for="bd-f">True F</label><input id="bd-f" type="range" min="0.44" max="0.60" step="0.005" value="0.51"><output id="bd-fo"></output>
+<label for="bd-s">Shots per phase</label><input id="bd-s" type="range" min="0" max="2" step="1" value="2"><output id="bd-so"></output>
+<label for="bd-p">Phases measured</label><input id="bd-p" type="range" min="2" max="25" step="1" value="6"><output id="bd-po"></output>
+</div>
+<p><button id="bd-go" type="button">Measure once</button><button id="bd-100" type="button">Measure 1,000 times</button></p>
+<svg id="bd-svg" viewBox="0 0 600 145" aria-label="Number line from 0.44 to 0.58 with the true value, the estimate and its lower bound"></svg>
+<div class="readout">
+<div><span>Estimate</span><b id="bd-est">–</b></div>
+<div><span>Lower bound</span><b id="bd-lb">–</b></div>
+<div><span>Margin (bound width)</span><b id="bd-r">–</b></div>
+</div>
+<p id="bd-out" class="big"></p>
+<p id="bd-why"></p>
+<figcaption>Toy model, not the instrument’s reference: the estimate is an average of N = shots × phases outcomes with spread 0.5/√N, and the bound is a one-sided Hoeffding bound (valid for any bounded data, wider than the noise) with the 5% error budget split six ways, as the v0.4 reference splits it over two routes and up to three batches (section 3.2).</figcaption>
+</figure>
