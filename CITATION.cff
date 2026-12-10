@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Epistemic Dark Patterns in AI-Driven Scientific Research"
+type: dataset
+version: "0.5"
+date-released: "2026-12-07"
+license: CC-BY-4.0
+authors:
+  - family-names: Peacock
+    given-names: NaN
+    orcid: "https://orcid.org/0009-0005-2568-4431"
+repository-code: "https://github.com/NaNoBotCo/epistemic-dark-patterns"
+url: "https://nanobotco.github.io/epistemic-dark-patterns/"
+abstract: "Integrated working manuscript v0.5 with the two data archives it cites: an exploratory case study and measurement audit of how correcting an AI research agent can compromise the tools used to evaluate it. Not peer reviewed."
+keywords:
+  - AI evaluation
+  - scientific integrity
+  - research agents
+  - measurement audit
