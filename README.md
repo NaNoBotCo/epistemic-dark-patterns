@@ -47,3 +47,9 @@ Working manuscript v0.3, 9 December 2026 (a shorter v0.2, same content): objecti
 
 Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/`, `data/stress_gap.json` and `site/tw_scorer_flags.json` (per-conversation primary-failure flags from the five Tripwire pilot score files, no case text).
 - https://nanobotco.github.io/epistemic-dark-patterns/inadvertent-sabotage/ : Inadvertent Sabotage v0.3 with seven interactive figures
+
+## Licence
+Manuscripts, data, notes, figures and web pages: CC BY 4.0 (`LICENSE`), NaN Peacock. Code (`site/` and the code inside `data/`): MIT (`LICENSE-CODE`). `wind-tunnel/research-kit/` and `wind-tunnel/siwt-research-kit-v0.4.zip` carry their own licence, PolyForm Noncommercial 1.0.0 (`wind-tunnel/research-kit/LICENSE.md`).
+
+## Citation
+`CITATION.cff` (v0.5).
