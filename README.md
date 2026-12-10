@@ -1,6 +1,6 @@
 # Epistemic Dark Patterns in AI-Driven Scientific Research
 
-NaN Peacock · ORCID [0009-0005-2568-4431](https://orcid.org/0009-0005-2568-4431)
+NaN Peacock · ORCID [0009-0005-2568-4431](https://orcid.org/0009-0005-2568-4431) · DOI [10.5281/zenodo.25034965](https://doi.org/10.5281/zenodo.25034965)
 Integrated working manuscript v0.5, 7 December 2026. Exploratory case study and measurement audit; not peer reviewed.
 
 ## Manuscript
@@ -52,4 +52,4 @@ Built by `python3 site/build.py` (needs pandoc) from the .docx files, `site/`, `
 Manuscripts, data, notes, figures and web pages: CC BY 4.0 (`LICENSE`), NaN Peacock. Code (`site/` and the code inside `data/`): MIT (`LICENSE-CODE`). `wind-tunnel/research-kit/` and `wind-tunnel/siwt-research-kit-v0.4.zip` carry their own licence, PolyForm Noncommercial 1.0.0 (`wind-tunnel/research-kit/LICENSE.md`).
 
 ## Citation
-`CITATION.cff` (v0.5).
+`CITATION.cff`. DOI for all versions: [10.5281/zenodo.25034965](https://doi.org/10.5281/zenodo.25034965); v0.5.1: [10.5281/zenodo.25034966](https://doi.org/10.5281/zenodo.25034966) (Zenodo).
