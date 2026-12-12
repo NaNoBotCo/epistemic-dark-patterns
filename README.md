@@ -28,6 +28,7 @@ The companion verification script the manuscript mentions is not in this reposit
 
 ## Project Tripwire
 Prospective manuscript v0.2, 7 December 2026: a study plan, no results collected.
+Added 12 December 2026: a pilot of 48 conversations ran later on 7 December; it is reported in Epistemic Dark Patterns v0.5 (case 2).
 - `manuscript/Project_Tripwire_Manuscript_Plain.docx`, `.txt`
 
 ## Scientific Integrity Wind Tunnel
